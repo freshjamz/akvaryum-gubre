@@ -1,0 +1,163 @@
+{
+  "gubreler": [
+    {
+      "id": "diy-kno3",
+      "marka": "DIY",
+      "ad": "KNO3 (potasyum nitrat)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "NO3",
+          "deger": 61.33,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 38.67,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "Molekül ağırlığından hesap (docs/HESAP_MODELI.md 2.3)",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true
+    },
+    {
+      "id": "diy-kh2po4",
+      "marka": "DIY",
+      "ad": "KH2PO4 (monopotasyum fosfat)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "PO4",
+          "deger": 69.79,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 28.73,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "Molekül ağırlığından hesap (docs/HESAP_MODELI.md 2.3)",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true
+    },
+    {
+      "id": "diy-k2so4",
+      "marka": "DIY",
+      "ad": "K2SO4 (potasyum sülfat)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 44.88,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "Molekül ağırlığından hesap (docs/HESAP_MODELI.md 2.3)",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true
+    },
+    {
+      "id": "diy-mgso4",
+      "marka": "DIY",
+      "ad": "MgSO4·7H2O (Epsom tuzu)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Mg",
+          "deger": 9.86,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "Molekül ağırlığından hesap (docs/HESAP_MODELI.md 2.3)",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true
+    },
+    {
+      "id": "diy-caso4",
+      "marka": "DIY",
+      "ad": "CaSO4·2H2O (alçı taşı)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Ca",
+          "deger": 23.28,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "Molekül ağırlığından hesap (docs/HESAP_MODELI.md 2.3)",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true
+    },
+    {
+      "id": "diy-csmb",
+      "marka": "DIY",
+      "ad": "CSM+B (Plantex)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 6.53,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 1.4,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.09,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.plantprod.com/product/plantex-nutritrace-csm/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici (Plant-Prod) B'siz CSM analizi: Mg %1,5, Fe %7, Mn %2, Zn %0,4, Cu %0,1, Mo %0,06. +B sürümünde ~%1,2 B eklendiği için diğerleri ~%6,7 seyrelir; buradaki değerler bu seyrelmeyle tutarlı. Mn, Zn, Mo, B hesaplanmaz."
+    },
+    {
+      "id": "diy-fe-dtpa",
+      "marka": "DIY",
+      "ad": "Demir DTPA (Fe-DTPA)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 11,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://greenleafaquariums.com/ferts/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Ticari Fe-DTPA tozu genel değeri %11 Fe; pH 7,5'e kadar kararlı. Markanızın etiketi farklıysa değeri düzeltin."
+    },
+    {
+      "id": "diy-fe-edta",
+      "marka": "DIY",
+      "ad": "Demir EDTA (Fe-EDTA)",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 13,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://greenleafaquariums.com/ferts/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Ticari Fe-EDTA tozu genel değeri %13 Fe (Plant-Prod %13,2); pH 6,5 üstünde kararsız. Markanızın etiketi farklıysa düzeltin."
+    }
+  ]
+}

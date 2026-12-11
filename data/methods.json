@@ -1,0 +1,60 @@
+{
+  "_aciklama": "Haftalık eklenecek ppm hedefleri. Kaynaklar ve gerekçe: docs/HESAP_MODELI.md bölüm 4. Günler: 0=Pazartesi ... 6=Pazar.",
+  "EI": {
+    "takvim": { "makro": [0, 2, 4], "mikro": [1, 3, 5], "suDegisimi": 6 },
+    "hedef": {
+      "NO3": { "aralik": [20, 30], "dogrulandi": true },
+      "PO4": { "aralik": [3, 6], "dogrulandi": false },
+      "K": { "aralik": [20, 30], "dogrulandi": true },
+      "Fe": { "aralik": [0.3, 0.6], "dogrulandi": false },
+      "Mg": { "aralik": [5, 15], "dogrulandi": false },
+      "Ca": { "aralik": [10, 30], "dogrulandi": false }
+    }
+  },
+  "PPS": {
+    "takvim": { "hepsi": [0, 1, 2, 3, 4, 5, 6], "suDegisimi": 6 },
+    "hedefIsik": {
+      "dusuk": {
+        "NO3": { "aralik": [2.6, 4.4], "dogrulandi": true },
+        "PO4": { "aralik": [0.26, 0.44], "dogrulandi": true },
+        "K": { "aralik": [3.5, 5.9], "dogrulandi": true },
+        "Mg": { "aralik": [0.26, 0.44], "dogrulandi": true },
+        "Fe": { "aralik": [0.13, 0.22], "dogrulandi": false }
+      },
+      "orta": {
+        "NO3": { "aralik": [5.25, 8.75], "dogrulandi": true },
+        "PO4": { "aralik": [0.53, 0.88], "dogrulandi": true },
+        "K": { "aralik": [7, 11.6], "dogrulandi": true },
+        "Mg": { "aralik": [0.53, 0.88], "dogrulandi": true },
+        "Fe": { "aralik": [0.26, 0.44], "dogrulandi": false }
+      },
+      "yuksek": {
+        "NO3": { "aralik": [10.5, 17.5], "dogrulandi": true },
+        "PO4": { "aralik": [1.05, 1.75], "dogrulandi": true },
+        "K": { "aralik": [14, 23.3], "dogrulandi": true },
+        "Mg": { "aralik": [1.05, 1.75], "dogrulandi": true },
+        "Fe": { "aralik": [0.53, 0.88], "dogrulandi": false }
+      }
+    }
+  },
+  "LEAN": {
+    "takvim": { "hepsi": [0, 2, 4], "suDegisimi": 6 },
+    "hedef": {
+      "NO3": { "aralik": [5, 10], "dogrulandi": false },
+      "PO4": { "aralik": [0.5, 1], "dogrulandi": false },
+      "K": { "aralik": [5, 10], "dogrulandi": false },
+      "Fe": { "aralik": [0.05, 0.1], "dogrulandi": false },
+      "Mg": { "aralik": [1, 3], "dogrulandi": false }
+    }
+  },
+  "LOWTECH": {
+    "takvim": { "hepsi": [6], "suDegisimi": 6 },
+    "hedef": {
+      "NO3": { "aralik": [2, 5], "dogrulandi": false },
+      "PO4": { "aralik": [0.2, 0.5], "dogrulandi": false },
+      "K": { "aralik": [3, 8], "dogrulandi": false },
+      "Fe": { "aralik": [0.05, 0.1], "dogrulandi": false },
+      "Mg": { "aralik": [0.5, 2], "dogrulandi": false }
+    }
+  }
+}

@@ -1,0 +1,1438 @@
+{
+  "_aciklama": "Gübre veritabanı. Alanlar README.md 'Gübre veritabanını güncelleme' bölümünde. besin: NO3|N|PO4|P|P2O5|K|K2O|Fe|Mg|MgO|Ca|CaO|Cu. birim: %|mg/ml|g/L|mg/L. tur: sivi|toz. icerik boşsa kullanıcı etiketten girer. eslesme: mağaza kataloğundaki aynı ürünün anahtarları (bu kayıt onların yerine geçer).",
+  "gubreler": [
+    {
+      "id": "seachem-flourish",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.07,
+          "birim": "%"
+        },
+        {
+          "besin": "P2O5",
+          "deger": 0.01,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 0.37,
+          "birim": "%"
+        },
+        {
+          "besin": "Ca",
+          "deger": 0.14,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.11,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.32,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.0001,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici etiketi. Doz: 250 L için 5 ml, haftada 1-2 kez. Ayrıca S, B, Cl, Co, Mn, Mo, Na, Zn içerir (hesaplanmaz).",
+      "eslesme": [
+        "seachem-flourish"
+      ]
+    },
+    {
+      "id": "easylife-kalium",
+      "marka": "Easy-Life",
+      "ad": "Easy-Life Kalium",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 40,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://en.acquario.top/easy-life-fertilizers-guide/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "not": "DÜZELTİLDİ: önceki 4 mg/ml değeri 10 kat düşüktü. Üretici beyanı '10 ml / 100 L = 4 mg/l K' -> 40 mg/ml; %10 K2SO4 bileşimiyle (~45 mg/ml) tutarlı. Üretici sitesi kapalı olduğu için birincil belge görülemedi."
+    },
+    {
+      "id": "tropica-premium",
+      "marka": "Tropica",
+      "ad": "Tropica Premium Nutrition",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 0.8,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.4,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.07,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.006,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.aquascaperi.sk/user/documents/upload/614-615-616-617%20New%20bottles%20EN.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Tropica'nın şişe değişimi belgesi (üretici). N ve P içermez. Ayrıca S %0,9, B, Mn, Mo, Zn içerir. Pompa 2 ml verir.",
+      "eslesme": [
+        "tropica-premium-fertiliser",
+        "tropica-premium-nutrition-low-tech",
+        "tropica-premium-nutrition"
+      ]
+    },
+    {
+      "id": "tropica-specialised",
+      "marka": "Tropica",
+      "ad": "Tropica Specialised Nutrition",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 1.3,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.1,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 1,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.4,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.07,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.006,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.aquascaperi.sk/user/documents/upload/614-615-616-617%20New%20bottles%20EN.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Tropica'nın şişe değişimi belgesi (üretici). Ayrıca S %0,9, B, Mn, Mo, Zn içerir. Pompa 2 ml verir.",
+      "eslesme": [
+        "tropica-specialised-fertiliser",
+        "tropica-specialised-nutrition-high-tech"
+      ]
+    },
+    {
+      "id": "easylife-profito",
+      "marka": "Easy-Life",
+      "ad": "Easy-Life ProFito",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K2O",
+          "deger": 1,
+          "birim": "%"
+        },
+        {
+          "besin": "MgO",
+          "deger": 0.31,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.24,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.003,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://en.acquario.top/easy-life-fertilizers-guide/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "not": "Üçüncü taraf rehberdeki etiket: K2O %1, MgO %0,31, Fe %0,24, Mn %0,1, B %0,02, Cu %0,003. N ve P içermez. Doz: haftada 10 ml / 100 L (easylifeaquarium.fr). Bazı satıcılar 10 ml/100 L için 0,5 mg/l Fe der; bu bileşim 0,24 verir, çelişki çözülemedi."
+    },
+    {
+      "id": "jbl-proscape-npk",
+      "marka": "JBL",
+      "ad": "JBL ProScape NPK Macroelements",
+      "tur": "sivi",
+      "yogunluk": 1.054,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 1.1,
+          "birim": "%"
+        },
+        {
+          "besin": "P2O5",
+          "deger": 0.15,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 3.8,
+          "birim": "%"
+        },
+        {
+          "besin": "MgO",
+          "deger": 0.17,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.jbl.de/en-gb/productsv2/download_instruction_manual_pdf/25015851",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici kullanım kılavuzu, yasal beyan (N nitrat-azotu). Yoğunluk kılavuzdan: 526,9 g / 500 ml. Doz: yüksek ışık + CO2 ile günde 6 ml / 100 L, diğer durumlarda 2 ml / 100 L. MgO Almanca metinde %0,13.",
+      "eslesme": [
+        "jbl-proscape-npk",
+        "jbl-proscape-npk-macroelements"
+      ]
+    },
+    {
+      "id": "dennerle-scapers-green",
+      "marka": "Dennerle",
+      "ad": "Dennerle Scaper's Green",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 12,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Fe",
+          "deger": 1.5,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://www.dennerle.com/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "not": "Üretim durduruldu (yerine Plant Care Pro). Üretici sayfası kaldırıldı; satıcı alıntısı: 10 ml / 100 L ile K 1,2 mg/l ve Fe 0,15 mg/l. N ve P değeri hiç yayımlanmadı."
+    },
+    {
+      "id": "creaqua-makro",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Makro",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 1.6,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.12,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 1.24,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/16-2542-macro-nutrients.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-plant-nutrient-makro",
+        "creaqua-plant-nutrition-makro"
+      ],
+      "not": "Üretici: haftada 5 ml / 50 L. Yoğunluk yayımlanmamış."
+    },
+    {
+      "id": "creaqua-azot",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Nitrogen (Azot)",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 1.5,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 2,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/62-nitrogen.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-plant-nutrient-serisi-nitrogen"
+      ],
+      "not": "Üretici: haftada 2 kez 1,25 ml / 80 L."
+    },
+    {
+      "id": "creaqua-fosfat",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Fosfat",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "P",
+          "deger": 1.5,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 2,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/63-phospate.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-plant-nutrient-serisi-fosfat"
+      ]
+    },
+    {
+      "id": "creaqua-potasyum",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Potasyum",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 5,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/18-2540-potassium-nutrients.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-plant-nutrient-potasyum",
+        "creaqua-plant-nutrition-potasyum"
+      ],
+      "not": "Üretici: haftada 7,5 ml / 50 L."
+    },
+    {
+      "id": "creaqua-demir",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Iron (Demir)",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 1,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/64-2544-iron.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-plant-nutrient-serisi-iron-demir"
+      ],
+      "not": "Üretici: haftada 1 kez 2,5 ml / 100 L."
+    },
+    {
+      "id": "creaqua-mikro",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Mikro",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.04,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.24,
+          "birim": "%"
+        },
+        {
+          "besin": "Ca",
+          "deger": 0.21,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.007,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/17-2541-micro-nutrients.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-plant-nutrient-mikro",
+        "creaqua-plant-nutrition-mikro"
+      ],
+      "not": "Mn, Zn, B, Mo, Co, I ve vitamin de içerir; uygulama hesaplamaz."
+    },
+    {
+      "id": "dennerle-plants-liquid",
+      "marka": "Dennerle",
+      "ad": "Dennerle Plants Liquid (Low Tech)",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 8,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Mg",
+          "deger": 4,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.7,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.06,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://dennerleplants.com/en/care/liquid-fertilizer/",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "dennerle-plants-liquid",
+        "dennerle-plants-liquid-low-tech"
+      ],
+      "not": "Üreticinin '10 ml / 100 L = K 0,8, Mg 0,4, Fe 0,07, Cu 0,006 mg/l' beyanından hesaplandı."
+    },
+    {
+      "id": "dennerle-plants-liquid-plus",
+      "marka": "Dennerle",
+      "ad": "Dennerle Plants Liquid Plus (High Tech)",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 13,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "P",
+          "deger": 1,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "K",
+          "deger": 10,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Mg",
+          "deger": 4,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.7,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.06,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://dennerleplants.com/en/care/liquid-fertilizer/",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "dennerle-plants-liquid-plus",
+        "dennerle-plants-liquid-plus-high-tech"
+      ],
+      "not": "Üreticinin '10 ml / 100 L = N 1,3, P 0,1, K 1,0, Mg 0,4, Fe 0,07 mg/l' beyanından hesaplandı."
+    },
+    {
+      "id": "masterline-ii-makro",
+      "marka": "MasterLine",
+      "ad": "MasterLine II Makro",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.81,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.2,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 4.8,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.36,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/masterline-ii/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "eslesme": [
+        "masterline-ii-makro",
+        "masterline-ii-macro"
+      ],
+      "not": "Üretici (Dream Aquarium). 1 ml / 30 L = NO3 1,2, PO4 0,2, K 1,6, Mg 0,12 mg/l; bu beyan yoğunluk ~1 demektir."
+    },
+    {
+      "id": "masterline-nitrate",
+      "marka": "MasterLine",
+      "ad": "MasterLine Nitrate",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.69,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 1.89,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/masterline-nitrate/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "eslesme": [
+        "masterline-nitrate"
+      ],
+      "not": "Üretici: N %0,69, K %1,89. 1 ml / 30 L = NO3 1, K 0,63 mg/l."
+    },
+    {
+      "id": "masterline-aio-lean",
+      "marka": "MasterLine",
+      "ad": "MasterLine All In One Lean",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.41,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.1,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 2.4,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.24,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.14,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.005,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/masterline-all-in-one-lean/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "eslesme": [
+        "masterline-all-in-one-lean"
+      ],
+      "not": "Üretici. Ayrıca Mn %0,036, Zn %0,023, B %0,021, Mo %0,003 (hesaplanmaz). Doz: günde 1 ml / 30 L."
+    },
+    {
+      "id": "oase-scaperline-daily",
+      "marka": "Oase",
+      "ad": "Oase ScaperLine Daily Fertiliser",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.9,
+          "birim": "g/L"
+        },
+        {
+          "besin": "P",
+          "deger": 0.07,
+          "birim": "g/L"
+        },
+        {
+          "besin": "K",
+          "deger": 2.4,
+          "birim": "g/L"
+        },
+        {
+          "besin": "Mg",
+          "deger": 2.5,
+          "birim": "g/L"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.25,
+          "birim": "g/L"
+        }
+      ],
+      "kaynak": "https://www.aquasabi.de/Oase-ScaperLine-Daily-Fertilizer",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "eslesme": [
+        "oase-scaperline-daily-fert-gunluk"
+      ],
+      "not": "Satıcının kopyaladığı etiket beyanı (oase.com sayfası kaldırıldı). N amonyum formunda. Ayrıca Ti içerir. Doz: günde 2 ml / 100 L."
+    },
+    {
+      "marka": "2Hr Aquarist",
+      "tur": "sivi",
+      "yogunluk": null,
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "id": "2hr-apt-complete",
+      "ad": "2Hr Aquarist APT Complete (APT 3)",
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.75,
+          "birim": "%"
+        },
+        {
+          "besin": "P2O5",
+          "deger": 0.69,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 4.52,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 1.1,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.12,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.2hraquarist.com/products/apt3",
+      "eslesme": [
+        "the-2hr-aquarist-apt",
+        "the-2hr-aquarist-apt-complete"
+      ],
+      "not": "Üretici garanti analizi (N tamamı nitrat azotu). Üretici dozu: günde 3 ml / 100 L. Etikette bakır yok."
+    },
+    {
+      "id": "creaqua-low-tech",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrient Grow Low Tech",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.16,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.03,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 0.01,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.2,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.12,
+          "birim": "%"
+        },
+        {
+          "besin": "Ca",
+          "deger": 0.17,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.0013,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/45-2466-low-tech.html",
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "eslesme": [
+        "creaqua-low-tech",
+        "creaqua-plant-nutrient-grow-low-tech",
+        "low-tech-grow"
+      ],
+      "not": "Üretici: 100 L için haftada 2 kez 2,5 ml. B, Co, Mn, Mo, Zn de içerir; uygulama hesaplamaz. Atakan Petshop sayfasında Fe satırı yok, üretici sayfasında %0,2."
+    },
+    {
+      "marka": "2Hr Aquarist",
+      "tur": "sivi",
+      "yogunluk": null,
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "id": "2hr-apt-zero",
+      "ad": "2Hr Aquarist APT Zero (APT 1)",
+      "icerik": [
+        {
+          "besin": "K2O",
+          "deger": 5.5,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.85,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.1,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.2hraquarist.com/products/apt1",
+      "eslesme": [
+        "the-2hr-aquarist-apt-zero",
+        "the-2hr-aquarist-apt-1"
+      ],
+      "not": "NO3 ve PO4 içermez (balık yükü yüksek akvaryumlar için). Üretici dozu: günde 3 ml / 100 L."
+    },
+    {
+      "marka": "2Hr Aquarist",
+      "tur": "sivi",
+      "yogunluk": null,
+      "dogrulama_tarihi": "2026-12-07",
+      "dogrulandi": true,
+      "id": "2hr-apt-e",
+      "ad": "2Hr Aquarist APT E (Estimative Index)",
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 2,
+          "birim": "%"
+        },
+        {
+          "besin": "P2O5",
+          "deger": 1.37,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 8,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 1.6,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.16,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.2hraquarist.com/products/aptei",
+      "eslesme": [
+        "the-2hr-aquarist-apt-e"
+      ],
+      "not": "Üretici garanti analizi (N tamamı nitrat azotu). Üretici dozu: günde 2 ml / 100 L."
+    },
+    {
+      "id": "ada-gb-neutral-k",
+      "marka": "ADA",
+      "ad": "ADA Green Brighty Neutral K",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K2O",
+          "deger": 5,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.adana.co.jp/en/contents/support/liquid/manuals/NEUTRAL_K_Label.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici etiketi. Kaynak KCl. Doz: günde 1 ml / 20 L.",
+      "eslesme": []
+    },
+    {
+      "id": "ada-brighty-k",
+      "marka": "ADA",
+      "ad": "ADA Brighty K",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K2O",
+          "deger": 2.6,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.adana.co.jp/en/contents/support/liquid/manuals/BRIGHTY_K_Label.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici etiketi. Kaynak K2CO3: KH ve pH'ı yükseltir. Doz: günde 1 ml / 20 L.",
+      "eslesme": []
+    },
+    {
+      "id": "ada-gb-nitrogen",
+      "marka": "ADA",
+      "ad": "ADA Green Brighty Nitrogen",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.4,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.adana.co.jp/en/contents/support/liquid/manuals/NITROGEN_Label.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici etiketi. Azot üre formunda (nitrat değil); hesap NO3 eşdeğeri gösterir. Doz: günde 1 ml / 20 L.",
+      "eslesme": []
+    },
+    {
+      "id": "ada-gb-mineral",
+      "marka": "ADA",
+      "ad": "ADA Green Brighty Mineral",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Mg",
+          "deger": 0.003,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.01,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.001957,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.adana.co.jp/en/contents/support/liquid/manuals/MINERAL_Label.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici etiketi. Ayrıca S, B, Mn, Mo, Zn içerir. Doz: günde 1 ml / 20 L.",
+      "eslesme": []
+    },
+    {
+      "id": "ada-gb-iron",
+      "marka": "ADA",
+      "ad": "ADA Green Brighty Iron",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.05,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.adana.co.jp/en/contents/support/liquid/manuals/IRON_Label_1.pdf",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici etiketi. Ayrıca S içerir. Doz: günde 1 ml / 20 L.",
+      "eslesme": []
+    },
+    {
+      "id": "masterline-aio-boost",
+      "marka": "MasterLine",
+      "ad": "MasterLine All In One Boost",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 1.02,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.2,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 4.5,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.36,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.27,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.009,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Ayrıca Mn %0,073, Zn %0,047, B %0,041, Mo %0,006.",
+      "eslesme": [
+        "masterline-all-in-one-boost"
+      ]
+    },
+    {
+      "id": "masterline-aio-golden",
+      "marka": "MasterLine",
+      "ad": "MasterLine All In One Golden",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 0.68,
+          "birim": "%"
+        },
+        {
+          "besin": "P",
+          "deger": 0.15,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 3,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.3,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.21,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.007,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Ayrıca Mn, Zn, B, Mo içerir.",
+      "eslesme": [
+        "masterline-all-in-one-golden"
+      ]
+    },
+    {
+      "id": "masterline-aio-red",
+      "marka": "MasterLine",
+      "ad": "MasterLine All In One Red",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "P",
+          "deger": 0.1,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 3.6,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.3,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.12,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.005,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Azot içermez (kırmızı bitki için). Ayrıca Mn, Zn, B, Mo içerir.",
+      "eslesme": [
+        "masterline-all-in-one-red"
+      ]
+    },
+    {
+      "id": "masterline-i-mikro",
+      "marka": "MasterLine",
+      "ad": "MasterLine I Mikro",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.21,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.009,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Ayrıca Mn %0,07, Zn %0,05, B %0,04, Mo %0,006.",
+      "eslesme": [
+        "masterline-i-micro",
+        "masterline-i-mikro"
+      ]
+    },
+    {
+      "id": "masterline-iron",
+      "marka": "MasterLine",
+      "ad": "MasterLine Iron",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.3,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Fe-DTPA.",
+      "eslesme": [
+        "masterline-iron"
+      ]
+    },
+    {
+      "id": "masterline-phosphate",
+      "marka": "MasterLine",
+      "ad": "MasterLine Phosphate",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "P",
+          "deger": 0.49,
+          "birim": "%"
+        },
+        {
+          "besin": "K",
+          "deger": 0.62,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici.",
+      "eslesme": [
+        "masterline-phosphate"
+      ]
+    },
+    {
+      "id": "masterline-potassium",
+      "marka": "MasterLine",
+      "ad": "MasterLine Potassium",
+      "tur": "sivi",
+      "yogunluk": 1,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 3,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://masterline.ro/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici.",
+      "eslesme": [
+        "masterline-potassium"
+      ]
+    },
+    {
+      "id": "seachem-flourish-iron",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish Iron",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 1,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish-iron.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Demir glukonat. Doz: 200 L için 5 ml.",
+      "eslesme": [
+        "seachem-flourish-iron"
+      ]
+    },
+    {
+      "id": "seachem-flourish-nitrogen",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish Nitrogen",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 1.5,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 2,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish-nitrogen.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici.",
+      "eslesme": [
+        "seachem-flourish-nitrogen"
+      ]
+    },
+    {
+      "id": "seachem-flourish-phosphorus",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish Phosphorus",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "P2O5",
+          "deger": 0.3,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 0.2,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish-phosphorus.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici.",
+      "eslesme": [
+        "seachem-flourish-phosphorus"
+      ]
+    },
+    {
+      "id": "seachem-flourish-potassium",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish Potassium",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K2O",
+          "deger": 5,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish-potassium.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici.",
+      "eslesme": [
+        "seachem-flourish-potassium"
+      ]
+    },
+    {
+      "id": "seachem-flourish-trace",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish Trace",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Cu",
+          "deger": 0.0032,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish-trace.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Demir içermez. Ayrıca B, Co, Mn, Mo, Zn, Rb, Ni, V içerir (hesaplanmaz).",
+      "eslesme": [
+        "seachem-flourish-trace"
+      ]
+    },
+    {
+      "id": "seachem-flourish-advance",
+      "marka": "Seachem",
+      "ad": "Seachem Flourish Advance",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "P2O5",
+          "deger": 0.04,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 0.45,
+          "birim": "%"
+        },
+        {
+          "besin": "Ca",
+          "deger": 0.04,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 0.04,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/flourish-advance.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. Büyüme hormonu destekli. Doz: günde 5 ml / 80 L. Mağazadaki 'Seachem Advance' bu ürün kabul edildi.",
+      "eslesme": [
+        "seachem-flourish-advance",
+        "seachem-advance"
+      ]
+    },
+    {
+      "id": "seachem-equilibrium",
+      "marka": "Seachem",
+      "ad": "Seachem Equilibrium",
+      "tur": "toz",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K2O",
+          "deger": 23,
+          "birim": "%"
+        },
+        {
+          "besin": "Ca",
+          "deger": 8.06,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 2.41,
+          "birim": "%"
+        },
+        {
+          "besin": "Fe",
+          "deger": 0.11,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.seachem.com/equilibrium.php",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. RO/yumuşak su için GH yükseltici: 80 L'de 16 g = +3 dGH. Ayrıca Mn içerir.",
+      "eslesme": [
+        "seachem-equilibrium"
+      ]
+    },
+    {
+      "id": "creaqua-gh-plus",
+      "marka": "Creaqua",
+      "ad": "Creaqua Plant Nutrition GH Plus",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 9,
+          "birim": "%"
+        },
+        {
+          "besin": "Ca",
+          "deger": 5,
+          "birim": "%"
+        },
+        {
+          "besin": "Mg",
+          "deger": 3,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.creaqua.com.tr/en/plant-nutrients/19-2539-creaqua-liquid-gh.html",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": true,
+      "not": "Üretici. RO suyunda 25 L için 5,6 ml = +5 dGH. Ayrıca Mn %0,08. Yoğunluk bilinmiyor.",
+      "eslesme": [
+        "creaqua-plant-nutrition-gh-plus"
+      ]
+    },
+    {
+      "id": "sera-flore-2-ferro",
+      "marka": "sera",
+      "ad": "sera flore 2 ferro",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.86,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://www.aquaristikshop.com/aquaristic/sera-flore-2-ferro/386026/gb/",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "not": "Satıcı beyanı: 100 ml'de 86 mg Fe. Üreticinin kullanım belgesinde (sera.de) içerik yok, yalnızca doz: haftada 5 ml / 20 L (≈0,2 mg/l Fe). Nitrat ve fosfat içermez.",
+      "eslesme": [
+        "sera-flore-ferro-demir",
+        "sera-flore-ferro-demir-katkisi"
+      ]
+    },
+    {
+      "id": "tetra-plantamin",
+      "marka": "Tetra",
+      "ad": "Tetra PlantaMin",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.2,
+          "birim": "%"
+        },
+        {
+          "besin": "K2O",
+          "deger": 1,
+          "birim": "%"
+        }
+      ],
+      "kaynak": "https://www.aquasabi.de/Tetra-PlantaMin_1",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "not": "Satıcıdaki etiket beyanı (Fe DTPA/EDTA/sitrat). Üretici kullanım kılavuzunda içerik yok; doz: kurulumda ve su değişiminde 5 ml / 10 L, sonra 4 haftada bir 5 ml / 20 L. Ayrıca Mn içerir.",
+      "eslesme": [
+        "tetra-plantamin"
+      ]
+    },
+    {
+      "id": "tropical-ferro-aktiv",
+      "marka": "Tropical",
+      "ad": "Tropical Ferro-Aktiv",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 1.6,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://www.petsland.cy/products/ferro-aktiv-chelated-iron-for-plants",
+      "dogrulama_tarihi": "2026-12-11",
+      "dogrulandi": false,
+      "not": "Satıcı beyanı: 10 ml'de 16 mg Fe. Doz: su değişiminde 10 ml / 100 L, en az haftada bir.",
+      "eslesme": [
+        "tropical-ferro-aktiv"
+      ]
+    }
+  ]
+}

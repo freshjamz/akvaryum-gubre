@@ -1,0 +1,12 @@
+{
+  "name": "akvaryum-gubre",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bitkili akvaryum gübre dozu hesaplayıcı (PWA). Hiçbir bağımlılığı yoktur.",
+  "scripts": {
+    "test": "node --test tests/",
+    "katalog": "node scripts/katalog.mjs",
+    "start": "npx --yes serve -l 8080 ."
+  }
+}

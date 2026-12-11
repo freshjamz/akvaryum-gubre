@@ -1,0 +1,29 @@
+# Ayda bir (her ayın 1'i, 03:00 UTC) mağaza kataloğunu yeniler; değişiklik varsa depoya kaydeder.
+# Elle çalıştırmak için: GitHub -> Actions -> "Mağaza kataloğu" -> Run workflow.
+name: Mağaza kataloğu
+on:
+  schedule:
+    - cron: '0 3 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/katalog.mjs
+      - run: node --test tests/
+      - name: Değişiklik varsa kaydet
+        run: |
+          if git diff --quiet -- data/magaza-katalogu.json; then echo "Değişiklik yok"; exit 0; fi
+          node -e "const f=require('fs');f.writeFileSync('sw.js',f.readFileSync('sw.js','utf8').replace(/akvaryum-gubre-v(\d+)/,(_,n)=>'akvaryum-gubre-v'+(+n+1)))"
+          git config user.name "katalog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/magaza-katalogu.json sw.js
+          git commit -m "Mağaza kataloğu güncellendi"
+          git push

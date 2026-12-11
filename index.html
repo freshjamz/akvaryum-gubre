@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akvaryum Gübre Hesabı</title>
+  <meta name="theme-color" content="#1f5f4a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="baslik"></h1>
+    <div class="bar">
+      <label class="sr" for="tankSec" data-i18n="akvaryumum"></label>
+      <select id="tankSec"></select>
+      <button id="btnYeni" type="button" data-i18n="yeni"></button>
+      <button id="btnSil" type="button" class="ghost" data-i18n="sil"></button>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off" onsubmit="return false">
+      <details class="card" open>
+        <summary data-i18n="bolumAkvaryum"></summary>
+        <label><span data-i18n="ad"></span><input data-path="ad" type="text"></label>
+        <div class="row">
+          <label><span data-i18n="brut"></span><input data-path="brut" type="number" min="1" step="any" inputmode="decimal"></label>
+          <label><span data-i18n="net"></span><input data-path="net" type="number" min="1" step="any" inputmode="decimal"></label>
+        </div>
+        <p class="hint" id="netIpucu"></p>
+        <div class="row">
+          <label><span data-i18n="netYuzde"></span><input data-path="netYuzde" type="number" min="50" max="100" step="1" inputmode="numeric"></label>
+          <label><span data-i18n="suDegisimi"></span><input data-path="suDegisimi" type="number" min="0" max="100" step="5" inputmode="numeric"></label>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary data-i18n="bolumIsik"></summary>
+        <label><span data-i18n="isikSeviye"></span>
+          <select data-path="isik.seviye">
+            <option value="dusuk" data-i18n="dusuk"></option>
+            <option value="orta" data-i18n="orta"></option>
+            <option value="yuksek" data-i18n="yuksek"></option>
+          </select>
+        </label>
+        <div class="row">
+          <label><span data-i18n="par"></span><input data-path="isik.par" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label><span data-i18n="saat"></span><input data-path="isik.saat" type="number" min="0" max="24" step="0.5" inputmode="decimal"></label>
+        </div>
+        <p class="hint" data-i18n="parNot"></p>
+      </details>
+
+      <details class="card" open>
+        <summary data-i18n="bolumCo2"></summary>
+        <label><span data-i18n="co2Tip"></span>
+          <select data-path="co2.tip">
+            <option value="yok" data-i18n="co2_yok"></option>
+            <option value="likit" data-i18n="co2_likit"></option>
+            <option value="basincli" data-i18n="co2_basincli"></option>
+          </select>
+        </label>
+        <div class="row" id="co2Detay">
+          <label><span data-i18n="co2Ppm"></span><input data-path="co2.ppm" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label><span data-i18n="co2Renk"></span>
+            <select data-path="co2.renk">
+              <option value="" data-i18n="renk_"></option>
+              <option value="mavi" data-i18n="renk_mavi"></option>
+              <option value="yesil" data-i18n="renk_yesil"></option>
+              <option value="sari" data-i18n="renk_sari"></option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="bolumBitki"></summary>
+        <label><span data-i18n="yogunluk"></span>
+          <select data-path="yogunluk">
+            <option value="az" data-i18n="az"></option>
+            <option value="orta" data-i18n="orta"></option>
+            <option value="sik" data-i18n="sik"></option>
+          </select>
+        </label>
+        <input id="bitkiAra" type="search" data-i18n-ph="bitkiAra">
+        <div id="bitkiListe" class="list"></div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="bolumMusluk"></summary>
+        <p class="hint" data-i18n="muslukNot"></p>
+        <div class="grid3">
+          <label>NO3 (ppm)<input data-path="musluk.NO3" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>PO4 (ppm)<input data-path="musluk.PO4" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>K (ppm)<input data-path="musluk.K" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Fe (ppm)<input data-path="musluk.Fe" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Ca (ppm)<input data-path="musluk.Ca" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Mg (ppm)<input data-path="musluk.Mg" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>GH (°dH)<input data-path="musluk.GH" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>KH (°dH)<input data-path="musluk.KH" type="number" min="0" step="any" inputmode="decimal"></label>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="bolumCanli"></summary>
+        <label class="check"><input data-path="canlilar.karides" type="checkbox"><span data-i18n="karides"></span></label>
+        <label class="check"><input data-path="canlilar.salyangoz" type="checkbox"><span data-i18n="salyangoz"></span></label>
+      </details>
+
+      <details class="card" open>
+        <summary data-i18n="bolumGubre"></summary>
+        <input id="gubreAra" type="search" data-i18n-ph="gubreAra">
+        <div id="gubreListe" class="list"></div>
+        <button id="btnElleGubre" type="button" class="ghost" data-i18n="elleGubre"></button>
+      </details>
+
+      <details class="card" open>
+        <summary data-i18n="bolumYontem"></summary>
+        <select data-path="yontem" id="yontemSec">
+          <option value="otomatik"></option>
+          <option value="EI" data-i18n="yontem_EI"></option>
+          <option value="PPS" data-i18n="yontem_PPS"></option>
+          <option value="LEAN" data-i18n="yontem_LEAN"></option>
+          <option value="LOWTECH" data-i18n="yontem_LOWTECH"></option>
+        </select>
+      </details>
+    </form>
+
+    <section id="sonuc" class="card result" aria-live="polite"></section>
+
+    <section id="oneri" class="card result" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p data-i18n="verilerNot"></p>
+    <p id="katalogNot"></p>
+    <div class="bar">
+      <button id="btnDisa" type="button" class="ghost" data-i18n="disaAktar"></button>
+      <label class="button ghost"><span data-i18n="iceAktar"></span><input id="dosyaIce" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </footer>
+
+  <dialog id="gubreDialog">
+    <form method="dialog" id="gubreForm">
+      <h2 data-i18n="gubreEditor"></h2>
+      <label><span data-i18n="gubreAd"></span><input name="ad" type="text" required></label>
+      <div class="row">
+        <label><span data-i18n="tur"></span>
+          <select name="tur"><option value="sivi" data-i18n="tur_sivi"></option><option value="toz" data-i18n="tur_toz"></option></select>
+        </label>
+        <label><span data-i18n="yogunlukGml"></span><input name="yogunluk" type="number" min="0.5" max="3" step="any" inputmode="decimal"></label>
+      </div>
+      <p class="hint" data-i18n="editorNot"></p>
+      <div id="satirlar"></div>
+      <button id="btnSatir" type="button" class="ghost" data-i18n="satirEkle"></button>
+      <div class="bar end">
+        <button id="btnGubreSil" type="button" class="ghost danger" data-i18n="gubreSil"></button>
+        <button value="cancel" formnovalidate class="ghost" data-i18n="vazgec"></button>
+        <button value="ok" data-i18n="kaydet"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
