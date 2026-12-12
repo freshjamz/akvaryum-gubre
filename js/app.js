@@ -261,7 +261,11 @@ function renderOneri() {
         : !koru && r.ids.length === 1 ? el('span', { class: 'badge' }, t('oneriTek')) : null,
       el('ul', {}, r.plan.doses.map((d) => el('li', {}, `${d.ad}: ${fmtDose(d.haftalik, d.birim)} / ${t('haftalik').toLowerCase()}`,
         koru && r.ekler.includes(d.id) ? el('span', { class: 'badge' }, t('oneriYeni')) : null))),
-      el('div', { class: 'hint' }, r.plan.rows.filter((x) => x.durum).map((x, k) => [k ? ' · ' : '', x.besin + ' ', el('span', { class: 's-' + x.durum }, t('durum_' + x.durum))])),
+      el('div', { class: 'hint' }, r.plan.rows.filter((x) => x.durum).map((x, k) => {
+        // Ca/Mg çoğunlukla musluktan gelir; musluk değeri girilmemişse "eksik" yerine bunu söyle.
+        const muslukYok = (x.besin === 'Ca' || x.besin === 'Mg') && x.durum === 'eksik' && !(Number(tk.musluk?.[x.besin]) > 0);
+        return [k ? ' · ' : '', x.besin + ' ', muslukYok ? el('span', { class: 'hint' }, t('oneriMuslukYok')) : el('span', { class: 's-' + x.durum }, t('durum_' + x.durum))];
+      })),
       koru && !r.ekler.length ? null : el('button', { type: 'button', class: 'ghost small', onclick: () => {
         const msg = koru ? t('oneriEkleOnay', { ad: r.ekler.map(ad).join(', ') }) : t('oneriUygulaOnay', { ad: r.ids.map(ad).join(', ') });
         if (!confirm(msg)) return;

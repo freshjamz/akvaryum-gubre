@@ -7,8 +7,8 @@ const TOLERANT = new Set(['K', 'Ca', 'Mg']);
 const SCORE = { az: 0, orta: 0.5, sik: 1, yavas: 0, hizli: 1 };
 // [doğrulanmadı] uyarı eşikleri; EI üst sınırı %50 su değişimiyle (30/0.5=60, 6/0.5=12) uyarı vermesin diye seçildi.
 const ACCUM_LIMIT = { NO3: 60, PO4: 12, Fe: 1.5 };
-// [doğrulanmadı] Başka gübrenin tamamladığı besin, bu gübre yüzünden hedefin en çok 2 katına çıkabilir ("fazla", "çok fazla" değil).
-const OVER_LIMIT = 2;
+// Başka gübrenin tamamladığı besin, bu gübre yüzünden "uygun" bandını (hedefin 1.25 katı) aşmasın; payı yuvarlama için 1.24.
+const OVER_LIMIT = 1.24;
 
 export function netVolume(t) {
   return t.net > 0 ? Number(t.net) : (Number(t.brut) || 0) * (Number(t.netYuzde) || 80) / 100;
@@ -277,7 +277,9 @@ export function recommendFerts({ tank, methods, ferts, plants, sabit = [] }, lim
     const bad = (d) => (fixedIds.has(d.id)
       ? d.haftalik < 0.5 * (baseDose.get(d.id) || 0)
       : !(d.haftalik > 0) || (d.haftalik * 100) / plan.V > (d.birim === 'g' ? MAX_G : MAX_ML));
-    const res = plan.hata || plan.doses.some(bad) ? null : { set, plan, puan: planScore(plan, tank) };
+    // Hiçbir besin "fazla"/"çok fazla" olmamalı; yalnızca musluk suyunun tek başına aşırdığı besin hariç (gübreyle düzelmez).
+    const high = plan.rows && plan.rows.some((r) => (r.durum === 'fazla' || r.durum === 'cokFazla') && !(r.musluk > 1.25 * r.hedef));
+    const res = plan.hata || high || plan.doses.some(bad) ? null : { set, plan, puan: planScore(plan, tank) };
     tried.set(key, res);
     return res;
   };

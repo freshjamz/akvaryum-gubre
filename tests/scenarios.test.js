@@ -119,14 +119,24 @@ test('Gübre önerisi: elimdeki gübre korunur, öneri yalnızca eksikleri tamam
   assert.ok(best.every((x) => x.durum === 'uygun'), JSON.stringify(best.map((x) => x.besin + ':' + x.durum)));
 });
 
-test('Low Tech + APT 1: Low Tech demiri doldurunca APT 1 potasyum için verilir, Fe hedefin 2 katını geçmez', () => {
+test('Low Tech + APT 1: Low Tech demiri doldurunca APT 1 potasyum için verilir, Fe uygun kalır', () => {
   const p = run(tankOf({ brut: 288, suDegisimi: 30, isik: { seviye: 'yuksek', saat: 8 }, bitkiler: ['rotala-rot', 'anubias'] }), ['creaqua-low-tech', '2hr-apt-zero']);
   const apt = dose(p, '2hr-apt-zero');
   assert.ok(apt.haftalik > 0, 'APT 1 dozu 0 olmamalı');
   assert.equal(apt.ana, 'K');
   const fe = row(p, 'Fe');
-  assert.ok(fe.etkin <= 2 * p.targets.Fe.deger + 1e-9, `${fe.etkin} <= 2 × ${p.targets.Fe.deger}`);
+  assert.ok(fe.durum === 'uygun', fe.durum);
   if (apt.sinir) assert.ok(codes(p).includes('dozSinirli'));
   const recs = recommendFerts({ tank: tankOf({ brut: 288, suDegisimi: 30, isik: { seviye: 'yuksek', saat: 8 }, bitkiler: ['rotala-rot', 'anubias'] }), methods, ferts, plants, sabit: [{ id: 'creaqua-low-tech' }, { id: '2hr-apt-zero' }] });
   for (const r of recs) assert.ok(r.plan.doses.find((d) => d.id === '2hr-apt-zero').haftalik > 0, r.ids.join());
+});
+
+test('Gübre önerisi: hiçbir seçenekte fazla veya çok fazla besin yok', () => {
+  const t0 = tankOf({ brut: 288, suDegisimi: 30, isik: { seviye: 'yuksek', saat: 8 }, bitkiler: ['rotala-rot', 'anubias', 'ludwigia'] });
+  for (const sabit of [[], [{ id: 'creaqua-low-tech' }, { id: '2hr-apt-zero' }], [{ id: 'seachem-flourish' }]]) {
+    for (const r of recommendFerts({ tank: t0, methods, ferts, plants, sabit })) {
+      const high = r.plan.rows.filter((x) => x.durum === 'fazla' || x.durum === 'cokFazla');
+      assert.equal(high.length, 0, r.ids.join() + ' ' + high.map((x) => x.besin).join());
+    }
+  }
 });
