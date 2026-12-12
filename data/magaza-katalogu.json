@@ -1,9 +1,9 @@
 {
  "_aciklama": "OTOMATİK ÜRETİLİR (node scripts/katalog.mjs). Elle düzenlemeyin; değişiklikleri data/plants.json, data/fertilizers.json veya data/cinsler.json dosyasına yapın. Bitki özellikleri cinse göre tahmindir. Gübre içerikleri mağazalarda yayımlanmadığı için boştur.",
- "olusturma": "2026-12-11",
+ "olusturma": "2026-12-12",
  "ozet": {
   "Atakan Petshop": {
-   "urun": 9677,
+   "urun": 9772,
    "bitkiUrunu": 661,
    "gubreUrunu": 106
   },
@@ -11773,7 +11773,7 @@
    "magazalar": [
     {
      "magaza": "Atakan Petshop",
-     "url": "https://atakanpetshop.com/nymphaea-tiger-lotus-sogani-green-canli-bitki"
+     "url": "https://atakanpetshop.com/nymphaea-tiger-lotus-sogani-green-saksi-canli-bitki"
     }
    ]
   },
