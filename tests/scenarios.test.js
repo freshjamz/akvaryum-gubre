@@ -118,3 +118,15 @@ test('Gübre önerisi: elimdeki gübre korunur, öneri yalnızca eksikleri tamam
   const best = recs[0].plan.rows.filter((x) => ['NO3', 'PO4', 'K', 'Fe'].includes(x.besin));
   assert.ok(best.every((x) => x.durum === 'uygun'), JSON.stringify(best.map((x) => x.besin + ':' + x.durum)));
 });
+
+test('Low Tech + APT 1: Low Tech demiri doldurunca APT 1 potasyum için verilir, Fe hedefin 2 katını geçmez', () => {
+  const p = run(tankOf({ brut: 288, suDegisimi: 30, isik: { seviye: 'yuksek', saat: 8 }, bitkiler: ['rotala-rot', 'anubias'] }), ['creaqua-low-tech', '2hr-apt-zero']);
+  const apt = dose(p, '2hr-apt-zero');
+  assert.ok(apt.haftalik > 0, 'APT 1 dozu 0 olmamalı');
+  assert.equal(apt.ana, 'K');
+  const fe = row(p, 'Fe');
+  assert.ok(fe.etkin <= 2 * p.targets.Fe.deger + 1e-9, `${fe.etkin} <= 2 × ${p.targets.Fe.deger}`);
+  if (apt.sinir) assert.ok(codes(p).includes('dozSinirli'));
+  const recs = recommendFerts({ tank: tankOf({ brut: 288, suDegisimi: 30, isik: { seviye: 'yuksek', saat: 8 }, bitkiler: ['rotala-rot', 'anubias'] }), methods, ferts, plants, sabit: [{ id: 'creaqua-low-tech' }, { id: '2hr-apt-zero' }] });
+  for (const r of recs) assert.ok(r.plan.doses.find((d) => d.id === '2hr-apt-zero').haftalik > 0, r.ids.join());
+});

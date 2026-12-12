@@ -7,6 +7,8 @@ const TOLERANT = new Set(['K', 'Ca', 'Mg']);
 const SCORE = { az: 0, orta: 0.5, sik: 1, yavas: 0, hizli: 1 };
 // [doğrulanmadı] uyarı eşikleri; EI üst sınırı %50 su değişimiyle (30/0.5=60, 6/0.5=12) uyarı vermesin diye seçildi.
 const ACCUM_LIMIT = { NO3: 60, PO4: 12, Fe: 1.5 };
+// [doğrulanmadı] Başka gübrenin tamamladığı besin, bu gübre yüzünden hedefin en çok 2 katına çıkabilir ("fazla", "çok fazla" değil).
+const OVER_LIMIT = 2;
 
 export function netVolume(t) {
   return t.net > 0 ? Number(t.net) : (Number(t.brut) || 0) * (Number(t.netYuzde) || 80) / 100;
@@ -143,13 +145,24 @@ export function computePlan({ tank, methods, ferts, plants }) {
     const dose = (n) => (Math.max(0, required[n] - (added[n] || 0)) * V) / p.mg[n];
     const withTarget = Object.keys(p.mg).filter((n) => p.mg[n] > 0 && required[n] != null);
     // Musluk suyu hedefi zaten karşılıyorsa (required 0) o besin dozu kilitlemez; gübre diğer besinler için verilir.
-    const strict = withTarget.filter((n) => !TOLERANT.has(n) && required[n] > 0);
-    const pool = strict.length ? strict : withTarget;
+    // Önceki gübreler bir besini zaten tamamladıysa (filled) o besin de dozu kilitlemez; gübre kalan eksik için verilir
+    // (ör. Low Tech demiri doldurduysa APT 1 potasyum için verilir). Ama tamamlanmış besin OVER_LIMIT katını aşmasın diye doz kısılır.
+    const strictAll = withTarget.filter((n) => !TOLERANT.has(n) && required[n] > 0);
+    const filled = strictAll.filter((n) => required[n] - (added[n] || 0) <= 1e-9);
+    const strict = strictAll.filter((n) => !filled.includes(n));
+    const pool = strict.length ? strict : withTarget.filter((n) => !filled.includes(n));
     const lead = userLead && p.mg[userLead] > 0 ? userLead
       : pool.length ? pool.reduce((a, b) => (dose(b) < dose(a) ? b : a)) : it.lead;
     let weekly = 0;
+    let sinir = null;
     if (lead && required[lead] != null) {
       weekly = dose(lead);
+      if (!userLead && !strict.length && filled.length && weekly > 0) {
+        for (const n of filled) {
+          const cap = Math.max(0, (OVER_LIMIT * required[n] - (added[n] || 0)) * V / p.mg[n]);
+          if (cap < weekly) { weekly = cap; sinir = n; }
+        }
+      }
     } else {
       warnings.push({ kod: 'hedefYok', gubre: f.ad, besin: lead || '-' });
     }
@@ -161,7 +174,7 @@ export function computePlan({ tank, methods, ferts, plants }) {
     const days = method.takvim.hepsi || (lead === 'Fe' ? method.takvim.mikro : method.takvim.makro);
     doses.push({
       id: f.id, ad: f.ad, birim: f.tur === 'toz' ? 'g' : 'ml', ana: lead,
-      haftalik: weekly, dozBasi: days.length ? weekly / days.length : 0, gunler: days, ppm: ppmAdded,
+      haftalik: weekly, sinir, dozBasi: days.length ? weekly / days.length : 0, gunler: days, ppm: ppmAdded,
       dogrulandi: !!f.dogrulandi, yogunlukVarsayildi: p.densityAssumed, cu: p.mg.Cu > 0,
     });
   }
@@ -201,6 +214,7 @@ export function computePlan({ tank, methods, ferts, plants }) {
   if (kirmizi.length && needs.Fe > 1) warnings.push({ kod: 'kirmiziFe', yuzde: Math.round((needs.Fe - 1) * 100), bitkiler: kirmizi.map((p) => p.ad) });
   const kok = chosen.filter((p) => p.beslenme === 'kok');
   if (kok.length) warnings.push({ kod: 'kokTableti', bitkiler: kok.map((p) => p.ad) });
+  for (const d of doses) if (d.sinir) warnings.push({ kod: 'dozSinirli', gubre: d.ad, besin: d.sinir, ana: d.ana });
   const dens = doses.filter((d) => d.yogunlukVarsayildi);
   if (dens.length) warnings.push({ kod: 'yogunlukVarsayildi', gubreler: dens.map((d) => d.ad) });
   const unv = doses.filter((d) => !d.dogrulandi);
@@ -251,7 +265,8 @@ export function recommendFerts({ tank, methods, ferts, plants, sabit = [] }, lim
   // elimdeki gübrenin dozunu 0'a indirebilir. Dozu yine de tek başına dozun yarısının altına düşen set elenir.
   const base = fixed.length ? plan0([]) : null;
   const baseDose = new Map((base?.doses || []).map((d) => [d.id, d.haftalik]));
-  const baseAna = new Map((base?.doses || []).map((d) => [d.id, d.ana]));
+  // Dozu sınırlanmış (sinir) gübrenin ana besini dondurulmaz; dondurulursa sınır atlanır.
+  const baseAna = new Map((base?.doses || []).filter((d) => !d.sinir).map((d) => [d.id, d.ana]));
   held = fixed.map((g) => ({ ...g, ana: g.ana || baseAna.get(g.id) || null }));
   const tried = new Map();
   const evalSet = (set) => {

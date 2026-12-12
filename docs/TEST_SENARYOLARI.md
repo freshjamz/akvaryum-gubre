@@ -55,7 +55,7 @@ Girdi: brüt 288 L (net boş), %50 su değişimi, yüksek ışık, basınçlı C
 
 ## Son çalıştırma
 
-`npm test` — 2026-12-11: **71 test, 71 başarılı, 0 başarısız, 0 atlandı.** (+5: `tests/katalog.test.js`, mağaza kataloğu sınıflandırması ve şeması)
+`npm test` — 2026-12-11: **73 test, 73 başarılı, 0 başarısız, 0 atlandı.** (+5: `tests/katalog.test.js`, mağaza kataloğu sınıflandırması ve şeması)
 
 | Dosya | Ne test ediyor |
 |---|---|

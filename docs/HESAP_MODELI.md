@@ -237,7 +237,7 @@ Her gübrenin dozu bir **ana besine** göre bulunur. Kullanıcı ana besini kend
 
 **İstisna (2026-12-11):** K, Ca ve Mg fazlası bitkiye ve yosuna zararsızdır; gübrede NO3, PO4 veya Fe gibi başka hedefli besin varsa bu üçü dozu sınırlamaz. Aksi hâlde musluk suyunda K yüksekken KNO3/KH2PO4 dozu 0'a düşüp NO3/PO4 hiç verilmiyordu.
 
-**İstisna 2 (2026-12-11):** Musluk suyu bir besinin hedefini zaten karşılıyorsa (gereken 0), o besin dozu sınırlamaz. Aksi hâlde eser miktar N içeren bir gübre (ör. Seachem Flourish), musluk NO3'ü yüksek diye hiç verilmez ve Fe eksik kalırdı. Önceki gübrelerin eklediği besin için bu istisna yoktur.
+**İstisna 2 (2026-12-11):** Musluk suyu bir besinin hedefini zaten karşılıyorsa (gereken 0), o besin dozu sınırlamaz. Aksi hâlde eser miktar N içeren bir gübre (ör. Seachem Flourish), musluk NO3'ü yüksek diye hiç verilmez ve Fe eksik kalırdı. **İstisna 3 (2026-12-12):** Önceki bir gübre bir besini zaten tamamladıysa, o besin de dozu kilitlemez; gübre kalan eksik besin için verilir. Örnek: Low Tech demiri tamamlayınca APT 1 (K2O %5,5, Fe %0,1) demire göre 0 ml değil, potasyuma göre dozlanır. Ancak tamamlanmış besin bu gübre yüzünden hedefinin **2 katını** geçmesin diye doz kısılır ve "doz sınırlandı" uyarısı çıkar. **[doğrulanmadı]** 2 kat sınırı bizim seçimimizdir ("fazla" durumu; "çok fazla"ya geçmez). Kullanıcı ana besini kendisi seçtiyse sınır uygulanmaz.
 Neden: Önceki kural "hem NO3 hem Fe içerende NO3'e göre dozla" idi. Creaqua Low Tech'te (N %0,16, Fe %0,2) bu kural, 288 L low-tech akvaryumda haftada 153 ml verdi; Fe hedefin 14 katına çıktı (üretici önerisi ~14 ml). Yeni kuralla doz ~10 ml oluyor.
 
 Adımlar:

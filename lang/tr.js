@@ -98,6 +98,7 @@ export default {
   u_isikSuresi: 'Günde 10 saatten uzun ışık yosun riskini artırabilir.',
   u_isikYetersiz: 'Bu bitkiler akvaryumun ışığından fazlasını ister; yavaş büyür, daha az besin tüketir (hesap buna göre düşürüldü). Kırmızı olanlar renklenmeyebilir: {bitkiler}.',
   u_kirmiziFe: 'Kırmızı bitkiler için demir hedefi %{yuzde} artırıldı: {bitkiler}.',
+  u_dozSinirli: '{gubre} {ana} için veriliyor; {besin} başka gübreden zaten geldiği için dozu {besin} hedefin 2 katını geçmeyecek şekilde sınırlandı.',
   u_kokTableti: 'Kökten beslenen bitkiler için kök tableti önerilir: {bitkiler}.',
   u_yogunlukVarsayildi: 'Yoğunluk bilinmediği için 1.0 g/ml varsayıldı (sonuç ±%10–30 sapabilir): {gubreler}.',
   u_dogrulanmadi: 'Bu gübrelerin içerik bilgisi doğrulanmadı, etiketle karşılaştırın: {gubreler}.',
