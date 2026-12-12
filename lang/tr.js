@@ -62,10 +62,11 @@ export default {
   bolumYontem: 'Yöntem',
   yontem_otomatik: 'Otomatik (önerilen: {y})',
   yontem_EI: 'EI — Estimative Index (bol gübre + %50 su değişimi)',
+  yontem_HIGHTECH: 'High-tech (tüplü CO2, hazır gübre, haftada 3 kez)',
   yontem_PPS: 'PPS-Pro (her gün az)',
   yontem_LEAN: 'Lean (az gübreleme)',
   yontem_LOWTECH: 'Low-tech (CO2\'siz, haftada bir)',
-  kisa_EI: 'EI', kisa_PPS: 'PPS-Pro', kisa_LEAN: 'Lean', kisa_LOWTECH: 'Low-tech',
+  kisa_EI: 'EI', kisa_HIGHTECH: 'High-tech', kisa_PPS: 'PPS-Pro', kisa_LEAN: 'Lean', kisa_LOWTECH: 'Low-tech',
 
   sonuc: 'Sonuç',
   notBaslangic: 'Bu bir başlangıç tahminidir; bitki tepkisine ve test sonuçlarına göre ayarlayın.',

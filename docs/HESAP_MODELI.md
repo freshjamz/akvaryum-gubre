@@ -169,6 +169,22 @@ Bütün değerler **haftada eklenecek ppm**'dir (tankta ölçülen seviye değil
 
 Haftalık = günlük × 7. Aralık yerine ışığa göre tek değer kullanılır; bitki yükü ±%25 oynatır **[doğrulanmadı, bizim varsayımımız]**.
 
+### 4.2b High-tech (tüplü CO2, hazır gübreyle orta yoğunluk) — 2026-12-12
+- **Ne zaman:** Basınçlı CO2 + orta/yüksek ışık; EI kadar bol gübre ve %50 su değişimi istemeyen, ticari (hazır) gübre kullanan.
+- **Takvim:** Haftada 3 kez (Pzt/Çar/Cum), Pazar su değişimi.
+- **Otomatik öneride seçilmez;** kullanıcı yöntem listesinden seçer. Otomatik öneri basınçlı CO2'de EI/PPS-Pro olarak kalır.
+
+| Besin | Haftalık (ppm) | Not |
+|---|---|---|
+| NO3 | 10 – 20 | **[doğrulanmadı]** EI (20–30) ile PPS-Pro yüksek ışık (10.5–17.5) arası |
+| PO4 | 1 – 2 | **[doğrulanmadı]** aynı mantık |
+| K | 10 – 20 | **[doğrulanmadı]** |
+| Fe | 0.1 – 0.3 | **[doğrulanmadı]** |
+| Mg | 2 – 5 | **[doğrulanmadı]** |
+| Ca | musluk suyundan | |
+
+Bu aralıklar tek bir kaynaktan değil, EI ve PPS-Pro arasında bir orta nokta olarak seçildi.
+
 ### 4.3 Lean dosing (Az gübreleme)
 - **Ne zaman:** Likit karbon veya hafif CO2; yosun riskini düşük tutmak isteyen.
 - **Takvim:** Günlük veya haftada 3 kez.

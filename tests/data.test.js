@@ -30,3 +30,9 @@ test('yöntem tablosu: her aralık alt <= üst, takvim günleri 0-6', () => {
     for (const g of [...(m.takvim.hepsi || []), ...(m.takvim.makro || []), ...(m.takvim.mikro || [])]) assert.ok(g >= 0 && g <= 6, ad);
   }
 });
+
+test('HIGHTECH yöntemi: EI ile PPS-Pro arasında, haftada 3 gün', () => {
+  const m = load('methods.json');
+  assert.deepEqual(m.HIGHTECH.takvim.hepsi, [0, 2, 4]);
+  for (const b of ['NO3', 'PO4', 'K']) assert.ok(m.HIGHTECH.hedef[b].aralik[1] <= m.EI.hedef[b].aralik[1], b);
+});

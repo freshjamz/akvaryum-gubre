@@ -37,6 +37,16 @@
       }
     }
   },
+  "HIGHTECH": {
+    "takvim": { "hepsi": [0, 2, 4], "suDegisimi": 6 },
+    "hedef": {
+      "NO3": { "aralik": [10, 20], "dogrulandi": false },
+      "PO4": { "aralik": [1, 2], "dogrulandi": false },
+      "K": { "aralik": [10, 20], "dogrulandi": false },
+      "Fe": { "aralik": [0.1, 0.3], "dogrulandi": false },
+      "Mg": { "aralik": [2, 5], "dogrulandi": false }
+    }
+  },
   "LEAN": {
     "takvim": { "hepsi": [0, 2, 4], "suDegisimi": 6 },
     "hedef": {

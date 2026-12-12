@@ -50,7 +50,7 @@ function cleanTank(x) {
     gubreler: Array.isArray(x.gubreler)
       ? x.gubreler.filter((g) => g && typeof g.id === 'string').map((g) => ({ id: g.id, ana: LEAD_ORDER.includes(g.ana) ? g.ana : null }))
       : [],
-    yontem: pick(x.yontem, ['otomatik', 'EI', 'PPS', 'LEAN', 'LOWTECH'], 'otomatik'),
+    yontem: pick(x.yontem, ['otomatik', 'EI', 'HIGHTECH', 'PPS', 'LEAN', 'LOWTECH'], 'otomatik'),
   };
 }
 
