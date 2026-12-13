@@ -1388,6 +1388,38 @@
       ]
     },
     {
+      "id": "sera-flore-4-plant",
+      "marka": "sera",
+      "ad": "sera flore 4 plant",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "NO3",
+          "deger": 9.35,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "PO4",
+          "deger": 0.25,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "K",
+          "deger": 6,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://www.bachflohkrebse.de/Aquaristik/Sera-Flore-4-Plant-Makroduenger::3155.html",
+      "dogrulama_tarihi": "2026-12-13",
+      "dogrulandi": false,
+      "not": "Satıcıların aktardığı etiket değeri (100 ml'de): N 228 mg, NO3 935 mg, K 600 mg, PO4 25 mg. Hesapta NO3 935 mg kullanıldı (N'nin nitrat dışı kısmı sayılmadı). sera'nın kendi belgelerinde sayı yok. Doz: günde 1–5 ml / 20 L, bitki yoğunluğuna göre.",
+      "eslesme": [
+        "sera-flore-plant",
+        "sera-flore-4-plant"
+      ]
+    },
+    {
       "id": "tetra-plantamin",
       "marka": "Tetra",
       "ad": "Tetra PlantaMin",
