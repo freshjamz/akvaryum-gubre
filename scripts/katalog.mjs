@@ -1,7 +1,8 @@
 // Mağaza kataloğu güncelleme betiği: node scripts/katalog.mjs
 // İki mağazanın herkese açık sitemap dosyalarından ürün adreslerini okur,
 // bitki ve gübre ürünlerini ayırır, data/magaza-katalogu.json dosyasını yeniden yazar.
-// Ürün sayfalarını açmaz; sadece sitemap okur. robots.txt kurallarına uyar (Akvared: 30 sn bekleme).
+// Bitkiler için ürün sayfası açılmaz. Gübrelerde fiyat için ürün sayfası okunur: ürün Atakan'da varsa yalnızca Atakan,
+// yoksa Akvared. robots.txt kurallarına uyar (Akvared: 30 sn bekleme). FIYAT=0 ile fiyat adımı atlanır.
 // Gübre İÇERİKLERİ burada üretilmez: mağaza sayfalarında yok. İçerikler data/fertilizers.json'da elle, kaynaklı tutulur.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 
@@ -74,18 +75,71 @@ export function gubreAdi(slug) {
   if (!isGubre(slug)) return null;
   if ([...CINS.keys()].some((c) => slug.split('-').includes(c))) return null; // bitki ürünü
   // Boyut ve stok kodlarını at (rakam içeren kelimeler; "2hr" marka adı hariç).
-  const words = slug.split('-').filter((w) => w && (w === '2hr' || !/\d/.test(w)) && !['ml', 'lt', 'gr', 'kg', 'cc', 'g', 'litre', 'sivi', 'bitki', 'gubresi', 'gubre', 'akvaryum'].includes(w));
+  // Tek haneli sürüm numarası korunur ("apt-1", "flore-4"); ardından birim geliyorsa boyuttur ("1-lt") ve atılır.
+  const parts = slug.split('-');
+  const surum = (w, i) => /^\d$/.test(w) && !/^(ml|lt|l|litre|gr|g|kg|cc|adet|parca)$/.test(parts[i + 1] || '') && i > 0;
+  const words = parts.filter((w, i) => w && (w === '2hr' || surum(w, i) || !/\d/.test(w)) && !['ml', 'lt', 'gr', 'kg', 'cc', 'g', 'litre', 'sivi', 'bitki', 'gubresi', 'gubre', 'akvaryum'].includes(w));
   if (words.length < 2) return null; // "Makro", "Potasyum" gibi markasız tek kelime: hangi ürün olduğu belirsiz
   return { ad: words.map((w) => w[0].toUpperCase() + w.slice(1)).join(' '), tur: /(toz|powder|tuz|salt|kg$)/.test(slug) ? 'toz' : 'sivi' };
 }
 
+// Ürün adresindeki boyut: "250ml", "1-lt", "500gr", "1000-gr", "1kg" -> { miktar, birim }
+export function boyOf(slug) {
+  const m = slug.match(/(?:^|-)(\d+(?:[.,]\d+)?)-?(ml|lt|l|litre|gr|g|kg)(?=-|$)/);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(',', '.'));
+  const b = m[2];
+  return b === 'ml' ? { miktar: n, birim: 'ml' } : ['lt', 'l', 'litre'].includes(b) ? { miktar: n * 1000, birim: 'ml' }
+    : b === 'kg' ? { miktar: n * 1000, birim: 'g' } : { miktar: n, birim: 'g' };
+}
+
+// Ürün sayfasından fiyat ve stok. Atakan: schema.org Offer; Akvared: .product-price kutusu.
+export function fiyatOf(html, magaza) {
+  if (magaza === 'Atakan Petshop') {
+    const m = html.match(/"@type":"Offer"[^}]*?"price":"([\d.]+)"[^}]*?"availability":"https:\/\/schema\.org\/(\w+)"/);
+    return m ? { fiyat: +m[1], stokta: m[2] === 'InStock' } : null;
+  }
+  const m = html.match(/class="product-price[^"]*">\s*([\d.]+,\d{2}) TL/);
+  return m ? { fiyat: +m[1].replace(/\./g, '').replace(',', '.'), stokta: !/Tükendi|Stokta yok/i.test(html) } : null;
+}
+
 const keyOf = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Her gübre için tercih edilen mağazadaki (önce Atakan, yoksa Akvared) bütün boyların fiyatı.
+async function fiyatlariOku(fiyatAdres) {
+  const out = {};
+  let n = 0;
+  for (const [id, magazalar] of [...fiyatAdres].sort()) {
+    const m = MAGAZALAR.find((x) => magazalar[x.ad]);
+    const list = [];
+    for (const url of magazalar[m.ad]) {
+      await sleep(m.bekleme);
+      try {
+        const r = await fetch(url, { headers: { 'user-agent': UA } });
+        if (!r.ok) { console.error(`fiyat ${url}: HTTP ${r.status}`); continue; }
+        const f = fiyatOf(await r.text(), m.ad);
+        if (f && f.fiyat > 0) list.push({ magaza: m.ad, url, ...(boyOf(slugOf(url)) || {}), ...f });
+        n++;
+      } catch (e) { console.error(`fiyat ${url}: ${e.message}`); }
+    }
+    if (list.length) out[id] = list.sort((a, b) => (a.miktar || 0) - (b.miktar || 0));
+  }
+  console.log(`Fiyat: ${n} sayfa okundu, ${Object.keys(out).length} gübre`);
+  return out;
+}
 
 async function main() {
   const curatedPlants = JSON.parse(readFileSync(new URL('data/plants.json', ROOT), 'utf8')).bitkiler;
   const curatedFerts = JSON.parse(readFileSync(new URL('data/fertilizers.json', ROOT), 'utf8')).gubreler;
   const curatedPlantKeys = new Set(curatedPlants.map((p) => keyOf(p.ad.split(/[ (]/).slice(0, 2).join(' '))));
   const curatedFertKeys = new Set(curatedFerts.flatMap((f) => [keyOf(f.ad), ...(f.eslesme || [])]));
+  const curatedFertId = new Map(curatedFerts.flatMap((f) => [keyOf(f.ad), ...(f.eslesme || [])].map((k) => [k, f.id])));
+  const fiyatAdres = new Map(); // gübre id -> { magaza -> [url] }
+  const adresEkle = (id, magaza, url) => {
+    const o = fiyatAdres.get(id) || {};
+    (o[magaza] ||= []).includes(url) || o[magaza].push(url);
+    fiyatAdres.set(id, o);
+  };
 
   const bitkiler = new Map();
   const gubreler = new Map();
@@ -109,7 +163,8 @@ async function main() {
       if (g) {
         ng++;
         const id = 'm-' + keyOf(g.ad);
-        if (curatedFertKeys.has(keyOf(g.ad))) continue;
+        if (curatedFertKeys.has(keyOf(g.ad))) { adresEkle(curatedFertId.get(keyOf(g.ad)), m.ad, url); continue; }
+        adresEkle(id, m.ad, url);
         const e = gubreler.get(id) || { id, marka: '', ad: g.ad, tur: g.tur, yogunluk: null, icerik: [], kaynak: url, dogrulama_tarihi: null, dogrulandi: false, magazalar: {} };
         e.magazalar[m.ad] ??= url;
         gubreler.set(id, e);
@@ -128,6 +183,10 @@ async function main() {
     bitkiler: plantList.map((p) => ({ ...p, magazalar: toArr(p.magazalar) })).sort((a, b) => a.ad.localeCompare(b.ad)),
     gubreler: [...gubreler.values()].map((g) => ({ ...g, magazalar: toArr(g.magazalar) })).sort((a, b) => a.ad.localeCompare(b.ad)),
   };
+  if (process.env.FIYAT !== '0') {
+    out.fiyatTarihi = new Date().toISOString().slice(0, 10);
+    out.fiyatlar = await fiyatlariOku(fiyatAdres);
+  }
   writeFileSync(new URL('data/magaza-katalogu.json', ROOT), JSON.stringify(out, null, 1) + '\n');
   console.log(JSON.stringify(ozet, null, 2));
   console.log(`Yazıldı: ${out.bitkiler.length} bitki, ${out.gubreler.length} gübre -> data/magaza-katalogu.json`);

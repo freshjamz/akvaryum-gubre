@@ -126,6 +126,8 @@ npm run katalog
 npm test
 ```
 
+Fiyatlar: betik her gübre için ürün sayfasını açıp fiyatı ve stok durumunu okur (önce Atakan Petshop; ürün orada yoksa Akvared). Akvared sayfa başına 30 sn beklemeyi istediği için çalışma uzun sürebilir. Fiyat adımını atlamak için `FIYAT=0 node scripts/katalog.mjs`.
+
 Otomatik çalıştırma: depo GitHub'a yüklendiyse `.github/workflows/katalog.yml` her ayın 1'inde betiği çalıştırır. Değişiklik varsa kataloğu ve `sw.js` önbellek numarasını kendisi günceller. Açmak için GitHub'da deponun **Actions** sekmesine girip iş akışlarını etkinleştirin. Elle tetiklemek için: **Actions → Mağaza kataloğu → Run workflow**.
 
 Yeni bir gübrenin içeriğini eklemek için: üreticinin sayfasından değerleri `data/fertilizers.json` dosyasına yazın, `kaynak` alanına sayfa adresini koyun ve `eslesme` listesine katalogdaki ürün anahtarını ekleyin. Anahtar, katalogdaki `id` değerinin başındaki `m-` atılmış hâlidir.

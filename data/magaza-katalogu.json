@@ -14054,5 +14054,1076 @@
     }
    ]
   }
- ]
+ ],
+ "fiyatTarihi": "2026-12-13",
+ "fiyatlar": {
+  "2hr-apt-complete": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-3-gubre-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 850,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-3-gubre-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 1200,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-3-gubre-300ml",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 1600,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-3-gubre-500ml",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 2300,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-3-gubre-1000ml",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 3900,
+    "stokta": false
+   }
+  ],
+  "2hr-apt-e": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-e-gubre-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 1200,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-e-gubre-300ml",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 1600,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-e-gubre-500ml",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 2300,
+    "stokta": true
+   }
+  ],
+  "2hr-apt-zero": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-1-gubre-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 850,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-1-gubre-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 1200,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-1-gubre-300ml",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 1600,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-1-gubre-500ml",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 2300,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/the-2hr-aquarist-apt-1-gubre-1000ml",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 3900,
+    "stokta": false
+   }
+  ],
+  "creaqua-azot": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-serisi-nitrogen-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 330,
+    "stokta": true
+   }
+  ],
+  "creaqua-demir": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-serisi-iron-demir-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 330,
+    "stokta": true
+   }
+  ],
+  "creaqua-fosfat": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-serisi-fosfat-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 330,
+    "stokta": false
+   }
+  ],
+  "creaqua-gh-plus": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrition-gh-plus-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 420,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrition-gh-plus-1-lt",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 900,
+    "stokta": true
+   }
+  ],
+  "creaqua-low-tech": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-low-tech-bitki-gubresi-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 250,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-low-tech-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 420,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-grow-low-tech-bitki-gubresi-1-lt",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 900,
+    "stokta": false
+   }
+  ],
+  "creaqua-makro": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrition-makro-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 420,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-makro-bitki-gubresi-1-lt",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 900,
+    "stokta": true
+   }
+  ],
+  "creaqua-mikro": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrition-mikro-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 420,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-mikro-bitki-gubresi-1-lt",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 900,
+    "stokta": true
+   }
+  ],
+  "creaqua-potasyum": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrition-potasyum-bitki-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 420,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/creaqua-plant-nutrient-potasyum-bitki-gubresi-1-lt",
+    "miktar": 1000,
+    "birim": "ml",
+    "fiyat": 900,
+    "stokta": true
+   }
+  ],
+  "dennerle-plants-liquid": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/dennerle-plants-liquid-125ml-low-tech-bitki-gubresi",
+    "miktar": 125,
+    "birim": "ml",
+    "fiyat": 450,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/dennerle-plants-liquid-300ml-low-tech-bitki-gubresi",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 750,
+    "stokta": false
+   }
+  ],
+  "dennerle-plants-liquid-plus": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/dennerle-plants-liquid-plus-125ml-high-tech-bitki-gubresi",
+    "miktar": 125,
+    "birim": "ml",
+    "fiyat": 450,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/dennerle-plants-liquid-plus-300ml-high-tech-bitki-gubresi",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 750,
+    "stokta": false
+   }
+  ],
+  "m-aquamins-potasflow": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/aquamins-potasflow-bitki-gubresi-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 156.21,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-macro-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-macro-fertilizer-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 153.33,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-macro-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 230,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-macro-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 383.33,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-micro-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-micro-fertilizer-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 153.33,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-micro-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 230,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-micro-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 383.33,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-organic-plant-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-organic-plant-fertilizer-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 153.33,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-organic-plant-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 230,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-plant-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-plant-fertilizer-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 153.33,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-plant-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 383.33,
+    "stokta": true
+   }
+  ],
+  "m-masterline-gh-plus": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-gh-plus-250gr",
+    "miktar": 250,
+    "birim": "g",
+    "fiyat": 1029.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-gh-plus-500gr",
+    "miktar": 500,
+    "birim": "g",
+    "fiyat": 1749.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-gh-plus-1000gr",
+    "miktar": 1000,
+    "birim": "g",
+    "fiyat": 2744.9,
+    "stokta": true
+   }
+  ],
+  "m-oase-plantgrow-iron-demir": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/oase-plantgrow-iron-demir-gubresi-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 1010,
+    "stokta": true
+   }
+  ],
+  "m-oase-plantgrow-weekly-fert-haftalik": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/oase-plantgrow-weekly-fert-haftalik-sivi-gubre-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 973.5,
+    "stokta": true
+   }
+  ],
+  "m-seachem-plant-pack-enhancer-npk": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-plant-pack-enhancer--npk-",
+    "fiyat": 369,
+    "stokta": false
+   }
+  ],
+  "m-sera-florena": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-florena-50ml-sivi-bitki-gubresi",
+    "miktar": 50,
+    "birim": "ml",
+    "fiyat": 194.05,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-florena-100ml-sivi-bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 365.27,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-florena-250ml-sivi-bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 745.45,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-florena-500ml-sivi-bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1367.87,
+    "stokta": true
+   }
+  ],
+  "masterline-aio-boost": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-boost-200-ml-mstlaiob200",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 815,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-boost-500-ml-mstlaiob500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1260,
+    "stokta": true
+   }
+  ],
+  "masterline-aio-golden": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-golden-200-ml-mstlaiog200",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 815,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-golden-500-ml-mstlaiog500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1260,
+    "stokta": true
+   }
+  ],
+  "masterline-aio-lean": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-lean-200-ml-mstlaiol200",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 815,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-lean-500-ml-mstlaiol500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1260,
+    "stokta": true
+   }
+  ],
+  "masterline-aio-red": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-red-200-ml-mstlaior200",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 815,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-all-in-one-red-500-ml-mstlaior500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1260,
+    "stokta": true
+   }
+  ],
+  "masterline-i-mikro": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-i-mikro-200-ml-mstli200",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 375,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-i-mikro-500-ml-mstli500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 580,
+    "stokta": true
+   }
+  ],
+  "masterline-ii-makro": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-ii-makro-200-ml-mstlii200",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 375,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-ii-makro-500-ml-mstlii500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 580,
+    "stokta": true
+   }
+  ],
+  "masterline-iron": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-iron-500-ml-mstlfe500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 725,
+    "stokta": true
+   }
+  ],
+  "masterline-nitrate": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-nitrate-500-ml-mstlno3500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 725,
+    "stokta": true
+   }
+  ],
+  "masterline-phosphate": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-phosphate-500-ml-mstlpo4500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 725,
+    "stokta": true
+   }
+  ],
+  "masterline-potassium": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/masterline-potassium-500-ml-mstlk500",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 725,
+    "stokta": true
+   }
+  ],
+  "oase-scaperline-daily": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/oase-scaperline-daily-fert-gunluk-sivi-gubre-150ml",
+    "miktar": 150,
+    "birim": "ml",
+    "fiyat": 1082.5,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/oase-scaperline-daily-fert-gunluk-sivi-gubre-250ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 973.5,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/oase-scaperline-daily-fert-gunluk-sivi-gubre-300ml",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 1884.5,
+    "stokta": true
+   }
+  ],
+  "seachem-equilibrium": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-equilibrium-300gr---bitki-gubresi",
+    "miktar": 300,
+    "birim": "g",
+    "fiyat": 638.7,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 381.95,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 579.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 968.17,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-2-lt-bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 2826.42,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish-advance": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-advance-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 465.95,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-advance-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 695.16,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-advance-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1121.07,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-advance-2-lt-bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 3493.6,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish-iron": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-iron-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 381.96,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-iron-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 579.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-iron-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 960.02,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-iron-2-lt---bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 2993.02,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish-nitrogen": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-nitrogen-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 381.96,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-nitrogen-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 579.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-nitrogen-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 971.35,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-nitrogen-2-lt---bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 2993.02,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish-phosphorus": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-phosphorus-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 381.96,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-phosphorus-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 579.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-phosphorus-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 960.02,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-phosphorus-2-lt---bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 2993.02,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish-potassium": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-potassium-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 381.96,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-potassium-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 579.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-potassium-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 972.61,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-potassium-2lt---bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 2941.67,
+    "stokta": true
+   }
+  ],
+  "seachem-flourish-trace": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-trace-100ml---bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 381.96,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-trace-250ml---bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 579.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-trace-500ml---bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 968.17,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/seachem-flourish-trace-2lt---bitki-gubresi",
+    "miktar": 2000,
+    "birim": "ml",
+    "fiyat": 3001.17,
+    "stokta": true
+   }
+  ],
+  "sera-flore-2-ferro": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-flore-2-ferro-50-ml-demir-katkisi",
+    "miktar": 50,
+    "birim": "ml",
+    "fiyat": 276.72,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-flore-2-ferro-250ml-sivi-demir",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 1024.02,
+    "stokta": true
+   }
+  ],
+  "sera-flore-4-plant": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/sera-flore-4-plant-250ml-sivi-bitki-gubresi",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 1043.57,
+    "stokta": true
+   }
+  ],
+  "tetra-plantamin": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tetra-plantamin-sivi-bitki-gubresi-100-ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 331.3,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tetra-plantamin-sivi-bitki-gubresi-250-ml",
+    "miktar": 250,
+    "birim": "ml",
+    "fiyat": 539.9,
+    "stokta": true
+   }
+  ],
+  "tropica-premium": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-premium-fertiliser-125-ml-sivi-bitki-gubresi",
+    "miktar": 125,
+    "birim": "ml",
+    "fiyat": 373.62,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-premium-fertiliser-300-ml-sivi-bitki-gubresi",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 649.9,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-premium-fertiliser-750ml-sivi-bitki-gubresi",
+    "miktar": 750,
+    "birim": "ml",
+    "fiyat": 1325.92,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-premium-nutrition-3lt-low-tech-bitki-gubresi-5703249000569",
+    "miktar": 3000,
+    "birim": "ml",
+    "fiyat": 3976.73,
+    "stokta": false
+   }
+  ],
+  "tropica-specialised": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-specialised-fertiliser-125-ml-sivi-bitki-gubresi",
+    "miktar": 125,
+    "birim": "ml",
+    "fiyat": 373.62,
+    "stokta": false
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-specialised-fertiliser-300-ml-sivi-bitki-gubresi",
+    "miktar": 300,
+    "birim": "ml",
+    "fiyat": 649.9,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-specialised-fertiliser-750-ml-sivi-bitki-gubresi",
+    "miktar": 750,
+    "birim": "ml",
+    "fiyat": 1325.92,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropica-specialised-nutrition-3l-high-tech-bitki-gubresi-621",
+    "miktar": 3000,
+    "birim": "ml",
+    "fiyat": 3976.73,
+    "stokta": false
+   }
+  ],
+  "tropical-aqua-plant": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-aqua-plant-30ml-bitki-gubresi",
+    "miktar": 30,
+    "birim": "ml",
+    "fiyat": 168.92,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-aqua-plant-100ml-bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 287.73,
+    "stokta": true
+   }
+  ],
+  "tropical-aquaflorin-potassium": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-aquaflorin-potassium-30ml-bitki-gubresi",
+    "miktar": 30,
+    "birim": "ml",
+    "fiyat": 168.92,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-aquaflorin-potassium-100ml-bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 287.73,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-aquaflorin-potassium-500ml-bitki-gubresi",
+    "miktar": 500,
+    "birim": "ml",
+    "fiyat": 1019.83,
+    "stokta": true
+   }
+  ],
+  "tropical-ferro-aktiv": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-ferro-aktiv-30ml-bitki-gubresi",
+    "miktar": 30,
+    "birim": "ml",
+    "fiyat": 168.92,
+    "stokta": true
+   }
+  ],
+  "tropical-multimineral": [
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-multi-mineral-30ml-bitki-gubresi",
+    "miktar": 30,
+    "birim": "ml",
+    "fiyat": 168.92,
+    "stokta": true
+   },
+   {
+    "magaza": "Atakan Petshop",
+    "url": "https://atakanpetshop.com/tropical-multi-mineral-100ml-bitki-gubresi",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 287.73,
+    "stokta": true
+   }
+  ]
+ }
 }

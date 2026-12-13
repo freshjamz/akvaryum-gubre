@@ -1,7 +1,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { bitkiAdi, gubreAdi, kirmiziMi } from '../scripts/katalog.mjs';
+import { bitkiAdi, gubreAdi, kirmiziMi, boyOf, fiyatOf } from '../scripts/katalog.mjs';
+
+test('boyOf: adresteki şişe boyu', () => {
+  assert.deepEqual(boyOf('creaqua-plant-nutrient-grow-low-tech-bitki-gubresi-1-lt'), { miktar: 1000, birim: 'ml' });
+  assert.deepEqual(boyOf('sera-florena-250ml-sivi-bitki-gubresi'), { miktar: 250, birim: 'ml' });
+  assert.deepEqual(boyOf('masterline-gh-plus-1000gr'), { miktar: 1000, birim: 'g' });
+  assert.deepEqual(boyOf('masterline-gh-plus-250-g'), { miktar: 250, birim: 'g' });
+  assert.equal(boyOf('seachem-plant-pack-enhancer--npk-'), null);
+});
+
+test('fiyatOf: Atakan schema.org Offer ve Akvared fiyat kutusu', () => {
+  const at = '{"@type":"Offer","url":"x","priceCurrency":"TRY","price":"156.21","priceValidUntil":"","itemCondition":"y","availability":"https://schema.org/OutOfStock"}';
+  assert.deepEqual(fiyatOf(at, 'Atakan Petshop'), { fiyat: 156.21, stokta: false });
+  const ak = '<div class="product-price-old">\n                1.082,50 TL\n</div>';
+  assert.deepEqual(fiyatOf(ak, 'Akvared'), { fiyat: 1082.5, stokta: true });
+});
 
 test('kirmiziMi: renk ve bilinen kırmızı tür adları', () => {
   for (const a of ['Rotala Blood Red', 'Alternanthera Reineckii Mini', 'Ludwigia Super Red', 'Rotala Macrandra']) assert.ok(kirmiziMi(a), a);

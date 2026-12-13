@@ -10,7 +10,7 @@ permissions:
 jobs:
   guncelle:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 120 # fiyat için ürün sayfaları okunur; Akvared'de sayfa başı 30 sn bekleme
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

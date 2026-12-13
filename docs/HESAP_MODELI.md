@@ -322,3 +322,15 @@ Akvaryumda seçili gübre varsa öneri bölümünde "Elimdeki gübreleri koru, e
 - Ek ürün yüzünden elimdeki gübrenin dozu tek başına dozunun yarısının altına inerse o set önerilmez. **[doğrulanmadı]** %50 eşiği seçimdir, kaynağı yok.
 - "Ek ürün gerekmiyor" seçeneği (yalnızca elimdeki gübreler) karşılaştırma için her zaman gösterilir.
 - "Bu gübreleri ekle" onay sorar; seçili gübreler kalır, sabitlenen ana besinle kaydedilir.
+
+### Fiyat ve şişe boyu (2026-12-13)
+
+Fiyatlar `scripts/katalog.mjs` ile ürün sayfalarından okunur (önce Atakan Petshop, ürün orada yoksa Akvared) ve `data/magaza-katalogu.json` → `fiyatlar` alanına yazılır. Aylık iş akışı bunları da yeniler.
+
+Öneride her gübre için şişe boyu haftalık doza göre seçilir:
+- 26 hafta (6 ay) içinde bitecek boylar arasından ml (veya g) başına en ucuz olan.
+- Hiçbir boy 26 haftada bitmiyorsa en küçük boy.
+- Stokta olan boylar tercih edilir.
+- **[doğrulanmadı]** 6 ay, açılmış sıvı gübre için genel bir varsayımdır; ürün bazında raf ömrü verisi yok.
+
+Gösterilenler: seçilen boyun mağazası, boyu ve fiyatı (link o boya gider), "~N hafta yeter", aylık maliyet (haftalık doz × 30/7 × fiyat / boy). Seçenek altında alınacak şişelerin toplamı (elimdeki gübreler korunuyorsa yalnızca yeni ürünler) ve setin tahmini aylık maliyeti.

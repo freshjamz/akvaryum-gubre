@@ -22,7 +22,7 @@ function el(tag, attrs = {}, ...kids) {
 
 // ---------- Veri ve doğrulama (localStorage ve içe aktarılan dosya güvenilmez kabul edilir) ----------
 const KEY = 'akvaryumGubre.v1';
-const db = { methods: {}, ferts: [], plants: [] };
+const db = { methods: {}, ferts: [], plants: [], fiyat: {} };
 
 function newTank() {
   return cleanTank({ id: uid(), ad: t('yeniAkvaryum'), brut: 60, suDegisimi: 50, isik: { saat: 7 } });
@@ -130,6 +130,31 @@ function visible(list, selectedIds, q) {
   return { items: [...sel, ...rest.slice(0, LIMIT)], more: Math.max(0, rest.length - LIMIT) };
 }
 const moreNote = (n) => (n ? el('p', { class: 'hint' }, t('dahaFazla', { n })) : null);
+// ---- Fiyatlar (magaza-katalogu.json → fiyatlar: id -> boylar, küçükten büyüğe) ----
+const fmtTL = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+const boyText = (x) => (x.miktar ? `${fmt(x.miktar, 0)} ${x.birim}` : '');
+const fiyatlar = (id) => db.fiyat[id] || [];
+// Önerilen şişe: stokta olan en küçük boy (yoksa en küçük boy).
+const ilkFiyat = (id) => fiyatlar(id).find((x) => x.stokta) || fiyatlar(id)[0] || null;
+const urunUrl = (f) => ilkFiyat(f.id)?.url || f.magazalar?.[0]?.url || null;
+const urunLink = (f, text = f.ad) => (urunUrl(f) ? el('a', { href: urunUrl(f), target: '_blank', rel: 'noopener' }, text) : text);
+const fiyatSpan = (x) => [x.magaza, boyText(x), fmtTL(x.fiyat)].filter(Boolean).join(' · ') + (x.stokta ? '' : ` (${t('stokYok')})`);
+// Haftalık doza göre en uygun şişe: RAF_HAFTA içinde biten boylar arasında birim fiyatı en düşük olan;
+// hiçbiri o sürede bitmiyorsa en küçük boy. Stokta olanlar tercih edilir.
+// shortcut: [doğrulanmadı] açılmış gübre için 6 ay (26 hafta) sabit; üretici raf ömrü verisi eklenirse ürüne göre alınmalı.
+const RAF_HAFTA = 26;
+function enIyiBoy(id, haftalik, birim) {
+  const l = fiyatlar(id);
+  const stok = l.some((x) => x.stokta) ? l.filter((x) => x.stokta) : l;
+  const olculu = stok.filter((x) => x.miktar > 0 && x.birim === birim);
+  if (!olculu.length || !(haftalik > 0)) return ilkFiyat(id);
+  const yeter = olculu.filter((x) => x.miktar / haftalik <= RAF_HAFTA);
+  if (!yeter.length) return olculu[0]; // en küçük boy (liste küçükten büyüğe)
+  return yeter.reduce((a, b) => (b.fiyat / b.miktar < a.fiyat / a.miktar ? b : a));
+}
+const fiyatMeta = (f) => (fiyatlar(f.id).length
+  ? [' · ', fiyatlar(f.id).map((x, i) => [i ? ', ' : '', el('a', { href: x.url, target: '_blank', rel: 'noopener' }, (i ? '' : x.magaza + ' ') + [boyText(x), fmtTL(x.fiyat)].filter(Boolean).join(' ') + (x.stokta ? '' : ` (${t('stokYok')})`))])]
+  : shopMeta(f));
 const shopMeta = (x) => (x.magazalar?.length ? [' · ', t('satildigiYer'), ': ', x.magazalar.map((m, i) => [i ? ', ' : '', el('a', { href: m.url, target: '_blank', rel: 'noopener' }, m.magaza)])] : null);
 
 function renderPlants() {
@@ -162,12 +187,12 @@ function renderFerts() {
           tk.gubreler = e.target.checked ? [...tk.gubreler, { id: f.id, ana: null }] : tk.gubreler.filter((g) => g.id !== f.id);
           changed(true);
         } }),
-        el('span', {}, f.ad,
+        el('span', {}, urunLink(f),
           !f.icerik.length ? el('span', { class: 'badge bad' }, t('icerikYokEtiket'))
             : !f.dogrulandi ? el('span', { class: 'badge' }, t('dogrulanmadiEtiket')) : null)),
       el('div', { class: 'meta' }, icerikOzet(f),
         f.kaynak?.startsWith('http') ? [' · ', el('a', { href: f.kaynak, target: '_blank', rel: 'noopener' }, t('kaynak'))] : f.kaynak ? ` · ${f.kaynak}` : null,
-        shopMeta(f),
+        fiyatMeta(f),
         f.not ? el('div', {}, f.not) : null),
       el('div', { class: 'sub' },
         sel && present.length > 1
@@ -214,15 +239,13 @@ function renderResult() {
 
   out.push(el('h3', {}, t('tablo')),
     el('div', { class: 'scroll' }, el('table', {},
-      el('thead', {}, el('tr', {}, ['besin', 'hedef', 'eklenen', 'muslukKatki', 'durum', 'birikim'].map((k) => el('th', {}, t(k))))),
+      el('thead', {}, el('tr', {}, ['besin', 'hedef', 'eklenen', 'muslukKatki', 'durum'].map((k) => el('th', {}, t(k))))),
       el('tbody', {}, plan.rows.map((r) => el('tr', {},
         el('td', {}, r.besin),
         el('td', {}, r.hedef == null ? '—' : fmt(r.hedef), r.hedefDogrulandi === false ? el('span', { class: 'badge', title: t('dogrulanmadiEtiket') }, '?') : null),
         el('td', {}, fmt(r.gubre, r.besin === 'Cu' ? 4 : 2)),
         el('td', {}, fmt(r.musluk)),
-        el('td', { class: r.durum ? 's-' + r.durum : '' }, r.durum ? t('durum_' + r.durum) : '—'),
-        el('td', {}, fmt(r.birikim, r.besin === 'Cu' ? 4 : 1))))))),
-    el('p', { class: 'hint' }, t('birikimNot')));
+        el('td', { class: r.durum ? 's-' + r.durum : '' }, r.durum ? t('durum_' + r.durum) : '—')))))));
 
   out.push(el('h3', {}, t('takvim')),
     el('div', { class: 'week' }, [0, 1, 2, 3, 4, 5, 6].map((g) => el('div', {},
@@ -259,8 +282,25 @@ function renderOneri() {
       el('strong', {}, t('oneriSecenek', { n: i + 1 })),
       koru && !r.ekler.length ? el('span', { class: 'badge' }, t('oneriYeterli'))
         : !koru && r.ids.length === 1 ? el('span', { class: 'badge' }, t('oneriTek')) : null,
-      el('ul', {}, r.plan.doses.map((d) => el('li', {}, `${d.ad}: ${fmtDose(d.haftalik, d.birim)} / ${t('haftalik').toLowerCase()}`,
-        koru && r.ekler.includes(d.id) ? el('span', { class: 'badge' }, t('oneriYeni')) : null))),
+      el('ul', {}, r.plan.doses.map((d) => {
+        const f = ferts.find((x) => x.id === d.id) || { id: d.id, ad: d.ad };
+        const fy = enIyiBoy(d.id, d.haftalik, d.birim);
+        const ay = fy?.miktar > 0 && fy.birim === d.birim ? (d.haftalik * 30 / 7 * fy.fiyat) / fy.miktar : null;
+        const hafta = ay != null && d.haftalik > 0 ? Math.round(fy.miktar / d.haftalik) : null;
+        return el('li', {}, fy ? el('a', { href: fy.url, target: '_blank', rel: 'noopener' }, d.ad) : urunLink(f, d.ad), `: ${fmtDose(d.haftalik, d.birim)} / ${t('haftalik').toLowerCase()}`,
+          koru && r.ekler.includes(d.id) ? el('span', { class: 'badge' }, t('oneriYeni')) : null,
+          fy ? el('div', { class: 'hint' }, fiyatSpan(fy), hafta != null ? ' · ' + t('yeterHafta', { n: hafta }) : '', ay != null ? ' · ' + t('aylikMaliyet', { tl: fmtTL(ay) }) : '') : el('div', { class: 'hint' }, t('fiyatYok')));
+      })),
+      (() => {
+        // Alınacak şişeler: elimdeki korunuyorsa yalnızca yeni ürünler; değilse hepsi.
+        const boy = (id) => { const d = r.plan.doses.find((x) => x.id === id); return d ? enIyiBoy(id, d.haftalik, d.birim) : ilkFiyat(id); };
+        const al = (koru ? r.ekler : r.ids).map(boy);
+        const ay = r.plan.doses.map((d) => { const b = boy(d.id); return b?.miktar > 0 && b.birim === d.birim ? (d.haftalik * 30 / 7 * b.fiyat) / b.miktar : null; });
+        const parts = [];
+        if (al.length && al.every(Boolean)) parts.push(t('oneriToplam', { tl: fmtTL(al.reduce((s, x) => s + x.fiyat, 0)) }));
+        if (ay.every((x) => x != null)) parts.push(t('oneriAylik', { tl: fmtTL(ay.reduce((s, x) => s + x, 0)) }));
+        return parts.length ? el('p', { class: 'hint' }, el('strong', {}, parts.join(' · '))) : null;
+      })(),
       el('div', { class: 'hint' }, r.plan.rows.filter((x) => x.durum).map((x, k) => {
         // Ca/Mg çoğunlukla musluktan gelir; musluk değeri girilmemişse "eksik" yerine bunu söyle.
         const muslukYok = (x.besin === 'Ca' || x.besin === 'Mg') && x.durum === 'eksik' && !(Number(tk.musluk?.[x.besin]) > 0);
@@ -405,6 +445,8 @@ async function start() {
     db.methods = m;
     db.ferts = [...f.gubreler, ...(k?.gubreler || [])];
     db.plants = [...p.bitkiler, ...(k?.bitkiler || [])];
+    db.fiyat = k?.fiyatlar || {};
+    if (k?.fiyatTarihi) $('#fiyatNot').textContent = t('fiyatNot', { t: k.fiyatTarihi });
     if (k?.olusturma) $('#katalogNot').textContent = t('katalogNot', { t: k.olusturma });
     if (migrateSelections(state.tanklar, allFerts())) save();
   } catch (err) {
