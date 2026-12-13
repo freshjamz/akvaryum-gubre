@@ -13,6 +13,8 @@ const CACHE = process.env.KATALOG_CACHE; // geliştirirken indirilen XML'leri te
 const MAGAZALAR = [
   { ad: 'Atakan Petshop', index: 'https://atakanpetshop.com/sitemap.xml', urunDosyasi: /products\.xml/, bekleme: 1000 },
   { ad: 'Akvared', index: 'https://www.akvared.net/sitemap.xml', urunDosyasi: /sitemap_product_\d+\.xml/, bekleme: 30000 },
+  { ad: 'Malawi İzmir', index: 'https://malawiizmir.com/sitemap.xml', urunDosyasi: /products\.xml/, bekleme: 1000 },
+  { ad: 'Çikletist Petshop', index: 'https://www.cikletistpetshop.com/sitemap.xml', urunDosyasi: /sitemap\/products\/\d+\.xml/, bekleme: 1000 },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -47,7 +49,7 @@ const GUBRE_GUCLU = /(gubre|fertili[sz]|nutrition|nutrient|flourish|plants?-liqu
 const GUBRE_ZAYIF = /(makro|mikro|macro|micro|nitrat|phosphat|fosfat|potassium|potasyum|iron|demir|nitrogen|trace|equilibrium|gh-plus|-apt$|-apt-(e|dew|complete|zero|3)$)/;
 const MARKA = /(masterline|creaqua|lab-formula|seachem|tropica|dennerle|oase|sera-|tetra|tropical|jbl|easy-?life|(^|-)ada-|aquario|2hr|aquamins)/;
 // Bitki gübresi olmayan veya hesapta kullanılamayan ürünler (kök tableti/kapsül, karbon, giderici, mama, ekipman…).
-const GUBRE_DEGIL = /(tablet|tabs|kapsul|capsule|caps|stix|kugeln|root|soil|toprak|topragi|terra|substrat|kum|test|co2|karbon|carbo|exalg|excel|cdio|tup|regulator|dosator|giderici|remov|minus|siporax|phosvec|mama|kafes|kedi|kopek|papagan|hamster|kus-|hava-tasi|eldiven|glove|crisps|granules|menu|pellets|sticks|vit-|defence|cichlid|discus|gold-trace|fresh-trace|shrimp|karides|balik|baligi|canli|pakedi|serisi-six|duzenleyici|berraklastir|filtre|led-|aydinlatma|bakteri|ilac|dekor|mati|booster|yosun|baglama|teli|micron|micromec|apt-dew)/; // APT Dew: teraryum için yaprak spreyi
+const GUBRE_DEGIL = /(tablet|tabs|kapsul|capsule|caps|stix|kugeln|root|soil|toprak|topragi|terra|substrat|kum|test|co2|karbon|carbo|exalg|excel|cdio|tup|regulator|dosator|giderici|remov|minus|siporax|phosvec|mama|kafes|kedi|kopek|papagan|hamster|kus-|hava-tasi|eldiven|glove|crisps|granules|menu|pellets|sticks|vit-|defence|cichlid|discus|gold-trace|fresh-trace|shrimp|karides|balik|baligi|canli|pakedi|serisi-six|duzenleyici|berraklastir|filtre|led-|aydinlatma|bakteri|ilac|dekor|mati|booster|yosun|baglama|teli|micron|micromec|apt-dew|ocean-nutrition|pro-nutrition|frozen|dondurulmus|skimmer|tutucu|emici|elyaf|de-?nitrat|(^|-)reef(-|$)|epoxy|mikrobiyal|dajana|prosilent|cubuk|zemin|deponit|vitamix|vitamin)/; // APT Dew: teraryum için yaprak spreyi
 const isGubre = (s) => !GUBRE_DEGIL.test(s) && (GUBRE_GUCLU.test(s) || (GUBRE_ZAYIF.test(s) && MARKA.test(s)));
 const BICIM = new Set(['in', 'vitro', 'invitro', 'exvitro', 'ex', 'buket', 'bunch', 'saksi', 'saksida', 'pot', 'potted', 'adet', 'on', 'siparis', 'cup', 'porsiyon', 'portion', 'grow', 'tropica', 'dennerle', 'aquadeco', 'akvared', 'atakan', 'petshop', 'canli', 'bitki', 'bitkisi', 'akvaryum', 'aquarium', 'plant', 'mother', 'anac', 'kaya', 'rock', 'xl', 'xxl', 'big', 'buyuk', 'kucuk', 'boy', 'cm', 'tc', 'tissue', 'culture', 'ithal', 'yerli', 'ozel', 'tur', 'lu', 'li', 'paket', 'demet', 'kok', 'koklu', 'yapistirilmis', 'tas', 'odun', 'agac', 'yaprakli', 'kutu', 'premium', 'plus', 'bag', 'yeni', 'driftwood', 'sp']);
 
@@ -95,7 +97,12 @@ export function boyOf(slug) {
 
 // Ürün sayfasından fiyat ve stok. Atakan: schema.org Offer; Akvared: .product-price kutusu.
 export function fiyatOf(html, magaza) {
-  if (magaza === 'Atakan Petshop') {
+  if (magaza === 'Çikletist Petshop') { // Ticimax: KDV dahil indirimli fiyat metni ve stok adedi
+    const m = html.match(/"indirimliFiyatiStr":"₺([\d.]+,\d{2})"/);
+    const s = html.match(/"stokAdedi":([\d.]+)/);
+    return m ? { fiyat: +m[1].replace(/\./g, '').replace(',', '.'), stokta: s ? +s[1] > 0 : true } : null;
+  }
+  if (magaza === 'Atakan Petshop' || magaza === 'Malawi İzmir') { // ikas: schema.org Offer
     const m = html.match(/"@type":"Offer"[^}]*?"price":"([\d.]+)"[^}]*?"availability":"https:\/\/schema\.org\/(\w+)"/);
     return m ? { fiyat: +m[1], stokta: m[2] === 'InStock' } : null;
   }
@@ -105,14 +112,16 @@ export function fiyatOf(html, magaza) {
 
 const keyOf = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Her gübre için tercih edilen mağazadaki (önce Atakan, yoksa Akvared) bütün boyların fiyatı.
+// Her gübre için mağazalardaki bütün boyların fiyatı. Akvared yavaş (30 sn/sayfa):
+// yalnızca başka mağazada bulunmayan gübrelerde okunur.
 async function fiyatlariOku(fiyatAdres) {
   const out = {};
   let n = 0;
   for (const [id, magazalar] of [...fiyatAdres].sort()) {
-    const m = MAGAZALAR.find((x) => magazalar[x.ad]);
+    const hizli = MAGAZALAR.filter((x) => magazalar[x.ad] && x.bekleme < 30000);
+    const secili = hizli.length ? hizli : MAGAZALAR.filter((x) => magazalar[x.ad]);
     const list = [];
-    for (const url of magazalar[m.ad]) {
+    for (const m of secili) for (const url of magazalar[m.ad]) {
       await sleep(m.bekleme);
       try {
         const r = await fetch(url, { headers: { 'user-agent': UA } });
@@ -122,7 +131,7 @@ async function fiyatlariOku(fiyatAdres) {
         n++;
       } catch (e) { console.error(`fiyat ${url}: ${e.message}`); }
     }
-    if (list.length) out[id] = list.sort((a, b) => (a.miktar || 0) - (b.miktar || 0));
+    if (list.length) out[id] = list.sort((a, b) => (a.miktar || 0) - (b.miktar || 0) || a.fiyat - b.fiyat);
   }
   console.log(`Fiyat: ${n} sayfa okundu, ${Object.keys(out).length} gübre`);
   return out;

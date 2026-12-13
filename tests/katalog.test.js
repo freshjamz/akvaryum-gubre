@@ -18,6 +18,13 @@ test('fiyatOf: Atakan schema.org Offer ve Akvared fiyat kutusu', () => {
   assert.deepEqual(fiyatOf(ak, 'Akvared'), { fiyat: 1082.5, stokta: true });
 });
 
+test('fiyatOf: Malawi İzmir (ikas) ve Çikletist (Ticimax, KDV dahil metin)', () => {
+  const ma = '{"@type":"Offer","price":"1110.00","priceCurrency":"TRY","availability":"https://schema.org/InStock"}';
+  assert.deepEqual(fiyatOf(ma, 'Malawi İzmir'), { fiyat: 1110, stokta: true });
+  const ci = '"indirimliFiyati":375,"indirimliFiyatiStr":"₺1.450,00","stokAdedi":0';
+  assert.deepEqual(fiyatOf(ci, 'Çikletist Petshop'), { fiyat: 1450, stokta: false });
+});
+
 test('kirmiziMi: renk ve bilinen kırmızı tür adları', () => {
   for (const a of ['Rotala Blood Red', 'Alternanthera Reineckii Mini', 'Ludwigia Super Red', 'Rotala Macrandra']) assert.ok(kirmiziMi(a), a);
   for (const a of ['Rotala Rotundifolia', 'Cryptocoryne Wendtii Green', 'Anubias Nana']) assert.ok(!kirmiziMi(a), a);

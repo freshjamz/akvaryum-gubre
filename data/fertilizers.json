@@ -49,7 +49,8 @@
       "dogrulandi": true,
       "not": "Üretici etiketi. Doz: 250 L için 5 ml, haftada 1-2 kez. Ayrıca S, B, Cl, Co, Mn, Mo, Na, Zn içerir (hesaplanmaz).",
       "eslesme": [
-        "seachem-flourish"
+        "seachem-flourish",
+        "seachem-flourish-l"
       ]
     },
     {
@@ -105,7 +106,8 @@
       "eslesme": [
         "tropica-premium-fertiliser",
         "tropica-premium-nutrition-low-tech",
-        "tropica-premium-nutrition"
+        "tropica-premium-nutrition",
+        "tropica-premium-fertiliser-l"
       ]
     },
     {
@@ -152,7 +154,10 @@
       "not": "Tropica'nın şişe değişimi belgesi (üretici). Ayrıca S %0,9, B, Mn, Mo, Zn içerir. Pompa 2 ml verir.",
       "eslesme": [
         "tropica-specialised-fertiliser",
-        "tropica-specialised-nutrition-high-tech"
+        "tropica-specialised-nutrition-high-tech",
+        "tropica-special-nutrition",
+        "tropica-specialsed-nutrition",
+        "tropica-specialised-fertiliser-l"
       ]
     },
     {
@@ -276,7 +281,8 @@
       "dogrulandi": true,
       "eslesme": [
         "creaqua-plant-nutrient-makro",
-        "creaqua-plant-nutrition-makro"
+        "creaqua-plant-nutrition-makro",
+        "creaqua-makro"
       ],
       "not": "Üretici: haftada 5 ml / 50 L. Yoğunluk yayımlanmamış."
     },
@@ -302,7 +308,8 @@
       "dogrulama_tarihi": "2026-12-07",
       "dogrulandi": true,
       "eslesme": [
-        "creaqua-plant-nutrient-serisi-nitrogen"
+        "creaqua-plant-nutrient-serisi-nitrogen",
+        "creaqua-nitrogen"
       ],
       "not": "Üretici: haftada 2 kez 1,25 ml / 80 L."
     },
@@ -328,7 +335,8 @@
       "dogrulama_tarihi": "2026-12-07",
       "dogrulandi": true,
       "eslesme": [
-        "creaqua-plant-nutrient-serisi-fosfat"
+        "creaqua-plant-nutrient-serisi-fosfat",
+        "creaqua-fosfat"
       ]
     },
     {
@@ -349,7 +357,8 @@
       "dogrulandi": true,
       "eslesme": [
         "creaqua-plant-nutrient-potasyum",
-        "creaqua-plant-nutrition-potasyum"
+        "creaqua-plant-nutrition-potasyum",
+        "creaqua-potasyum"
       ],
       "not": "Üretici: haftada 7,5 ml / 50 L."
     },
@@ -370,7 +379,8 @@
       "dogrulama_tarihi": "2026-12-07",
       "dogrulandi": true,
       "eslesme": [
-        "creaqua-plant-nutrient-serisi-iron-demir"
+        "creaqua-plant-nutrient-serisi-iron-demir",
+        "creaqua-demir"
       ],
       "not": "Üretici: haftada 1 kez 2,5 ml / 100 L."
     },
@@ -407,7 +417,9 @@
       "dogrulandi": true,
       "eslesme": [
         "creaqua-plant-nutrient-mikro",
-        "creaqua-plant-nutrition-mikro"
+        "creaqua-plant-nutrition-mikro",
+        "creaqua-mikro",
+        "creaqua-micro"
       ],
       "not": "Mn, Zn, B, Mo, Co, I ve vitamin de içerir; uygulama hesaplamaz."
     },
@@ -600,7 +612,8 @@
       "dogrulama_tarihi": "2026-12-11",
       "dogrulandi": true,
       "eslesme": [
-        "masterline-all-in-one-lean"
+        "masterline-all-in-one-lean",
+        "masterline-all-in-one-lean-kompleks-makro"
       ],
       "not": "Üretici. Ayrıca Mn %0,036, Zn %0,023, B %0,021, Mo %0,003 (hesaplanmaz). Doz: günde 1 ml / 30 L."
     },
@@ -684,7 +697,8 @@
       "eslesme": [
         "the-2hr-aquarist-apt",
         "the-2hr-aquarist-apt-complete",
-        "the-2hr-aquarist-apt-3"
+        "the-2hr-aquarist-apt-3",
+        "the-2hr-aquarist-apt-3-komplex"
       ],
       "not": "Üretici garanti analizi (N tamamı nitrat azotu). Üretici dozu: günde 3 ml / 100 L. Etikette bakır yok."
     },
@@ -769,7 +783,8 @@
       "kaynak": "https://www.2hraquarist.com/products/apt1",
       "eslesme": [
         "the-2hr-aquarist-apt-zero",
-        "the-2hr-aquarist-apt-1"
+        "the-2hr-aquarist-apt-1",
+        "the-2hr-aquarist-apt-1-komplex"
       ],
       "not": "NO3 ve PO4 içermez (balık yükü yüksek akvaryumlar için). Üretici dozu: günde 3 ml / 100 L."
     },
@@ -810,7 +825,8 @@
       ],
       "kaynak": "https://www.2hraquarist.com/products/aptei",
       "eslesme": [
-        "the-2hr-aquarist-apt-e"
+        "the-2hr-aquarist-apt-e",
+        "the-2hr-aquarist-apt-e-komplex"
       ],
       "not": "Üretici garanti analizi (N tamamı nitrat azotu). Üretici dozu: günde 2 ml / 100 L."
     },
@@ -831,7 +847,10 @@
       "dogrulama_tarihi": "2026-12-11",
       "dogrulandi": true,
       "not": "Üretici etiketi. Kaynak KCl. Doz: günde 1 ml / 20 L.",
-      "eslesme": []
+      "eslesme": [
+        "ada-green-brighty-neutral-k",
+        "ada-green-brighty-neutral-k-potassium"
+      ]
     },
     {
       "id": "ada-brighty-k",
@@ -850,7 +869,10 @@
       "dogrulama_tarihi": "2026-12-11",
       "dogrulandi": true,
       "not": "Üretici etiketi. Kaynak K2CO3: KH ve pH'ı yükseltir. Doz: günde 1 ml / 20 L.",
-      "eslesme": []
+      "eslesme": [
+        "ada-brighty-k",
+        "ada-brighty-k-potassium"
+      ]
     },
     {
       "id": "ada-gb-nitrogen",
@@ -869,7 +891,10 @@
       "dogrulama_tarihi": "2026-12-11",
       "dogrulandi": true,
       "not": "Üretici etiketi. Azot üre formunda (nitrat değil); hesap NO3 eşdeğeri gösterir. Doz: günde 1 ml / 20 L.",
-      "eslesme": []
+      "eslesme": [
+        "ada-green-brighty-nitrogen",
+        "ada-green-brighty-nitrogen-n"
+      ]
     },
     {
       "id": "ada-gb-mineral",
@@ -898,7 +923,10 @@
       "dogrulama_tarihi": "2026-12-11",
       "dogrulandi": true,
       "not": "Üretici etiketi. Ayrıca S, B, Mn, Mo, Zn içerir. Doz: günde 1 ml / 20 L.",
-      "eslesme": []
+      "eslesme": [
+        "ada-green-brighty-mineral",
+        "ada-green-brighty-mineral-trace"
+      ]
     },
     {
       "id": "ada-gb-iron",
@@ -917,7 +945,10 @@
       "dogrulama_tarihi": "2026-12-11",
       "dogrulandi": true,
       "not": "Üretici etiketi. Ayrıca S içerir. Doz: günde 1 ml / 20 L.",
-      "eslesme": []
+      "eslesme": [
+        "ada-green-brighty-iron",
+        "ada-green-brighty-iron-fe-demir"
+      ]
     },
     {
       "id": "masterline-aio-boost",
@@ -962,7 +993,8 @@
       "dogrulandi": true,
       "not": "Üretici. Ayrıca Mn %0,073, Zn %0,047, B %0,041, Mo %0,006.",
       "eslesme": [
-        "masterline-all-in-one-boost"
+        "masterline-all-in-one-boost",
+        "masterline-all-in-one-boost-hollanda-tarzi"
       ]
     },
     {
@@ -1008,7 +1040,8 @@
       "dogrulandi": true,
       "not": "Üretici. Ayrıca Mn, Zn, B, Mo içerir.",
       "eslesme": [
-        "masterline-all-in-one-golden"
+        "masterline-all-in-one-golden",
+        "masterline-all-in-one-golden-kompleks-mikro"
       ]
     },
     {
@@ -1049,7 +1082,9 @@
       "dogrulandi": true,
       "not": "Üretici. Azot içermez (kırmızı bitki için). Ayrıca Mn, Zn, B, Mo içerir.",
       "eslesme": [
-        "masterline-all-in-one-red"
+        "masterline-all-in-one-red",
+        "masterline-all-in-one-red-kompleks",
+        "masterline-all-in-one-red-kompleks-1"
       ]
     },
     {
@@ -1191,7 +1226,8 @@
       "dogrulandi": true,
       "not": "Üretici.",
       "eslesme": [
-        "seachem-flourish-nitrogen"
+        "seachem-flourish-nitrogen",
+        "seachem-flourish-nitrogen-guclendiricisi"
       ]
     },
     {
@@ -1296,7 +1332,9 @@
       "not": "Üretici. Büyüme hormonu destekli. Doz: günde 5 ml / 80 L. Mağazadaki 'Seachem Advance' bu ürün kabul edildi.",
       "eslesme": [
         "seachem-flourish-advance",
-        "seachem-advance"
+        "seachem-advance",
+        "seachem-flourish-advance-1",
+        "seachem-flourish-advance-l"
       ]
     },
     {
@@ -1363,7 +1401,8 @@
       "dogrulandi": true,
       "not": "Üretici. RO suyunda 25 L için 5,6 ml = +5 dGH. Ayrıca Mn %0,08. Yoğunluk bilinmiyor.",
       "eslesme": [
-        "creaqua-plant-nutrition-gh-plus"
+        "creaqua-plant-nutrition-gh-plus",
+        "creaqua-gh-plus"
       ]
     },
     {
@@ -1445,7 +1484,8 @@
       "dogrulandi": false,
       "not": "Satıcıdaki etiket beyanı (Fe DTPA/EDTA/sitrat). Üretici kullanım kılavuzunda içerik yok; doz: kurulumda ve su değişiminde 5 ml / 10 L, sonra 4 haftada bir 5 ml / 20 L. Ayrıca Mn içerir.",
       "eslesme": [
-        "tetra-plantamin"
+        "tetra-plantamin",
+        "tetra-plantamin-bitkileri-icin"
       ]
     },
     {

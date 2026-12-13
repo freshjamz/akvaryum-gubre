@@ -152,9 +152,13 @@ function enIyiBoy(id, haftalik, birim) {
   if (!yeter.length) return olculu[0]; // en küçük boy (liste küçükten büyüğe)
   return yeter.reduce((a, b) => (b.fiyat / b.miktar < a.fiyat / a.miktar ? b : a));
 }
-const fiyatMeta = (f) => (fiyatlar(f.id).length
-  ? [' · ', fiyatlar(f.id).map((x, i) => [i ? ', ' : '', el('a', { href: x.url, target: '_blank', rel: 'noopener' }, (i ? '' : x.magaza + ' ') + [boyText(x), fmtTL(x.fiyat)].filter(Boolean).join(' ') + (x.stokta ? '' : ` (${t('stokYok')})`))])]
-  : shopMeta(f));
+// Bütün boylar mağazaya göre gruplu (sıralama kararlı: mağaza içinde küçükten büyüğe).
+const fiyatMeta = (f) => {
+  const l = [...fiyatlar(f.id)].sort((a, b) => a.magaza.localeCompare(b.magaza, 'tr'));
+  return l.length
+    ? [' · ', l.map((x, i) => [i ? (l[i - 1].magaza === x.magaza ? ', ' : ' · ') : '', el('a', { href: x.url, target: '_blank', rel: 'noopener' }, (i && l[i - 1].magaza === x.magaza ? '' : x.magaza + ' ') + [boyText(x), fmtTL(x.fiyat)].filter(Boolean).join(' ') + (x.stokta ? '' : ` (${t('stokYok')})`))])]
+    : shopMeta(f);
+};
 const shopMeta = (x) => (x.magazalar?.length ? [' · ', t('satildigiYer'), ': ', x.magazalar.map((m, i) => [i ? ', ' : '', el('a', { href: m.url, target: '_blank', rel: 'noopener' }, m.magaza)])] : null);
 
 function renderPlants() {

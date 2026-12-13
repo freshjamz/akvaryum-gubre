@@ -325,7 +325,7 @@ Akvaryumda seçili gübre varsa öneri bölümünde "Elimdeki gübreleri koru, e
 
 ### Fiyat ve şişe boyu (2026-12-13)
 
-Fiyatlar `scripts/katalog.mjs` ile ürün sayfalarından okunur (önce Atakan Petshop, ürün orada yoksa Akvared) ve `data/magaza-katalogu.json` → `fiyatlar` alanına yazılır. Aylık iş akışı bunları da yeniler.
+Fiyatlar `scripts/katalog.mjs` ile ürün sayfalarından okunur (Atakan Petshop, Malawi İzmir ve Çikletist Petshop'un hepsi; ürün bunlarda yoksa Akvared; öneride en uygun şişe bütün mağazaların boyları arasından seçilir) ve `data/magaza-katalogu.json` → `fiyatlar` alanına yazılır. Aylık iş akışı bunları da yeniler.
 
 Öneride her gübre için şişe boyu haftalık doza göre seçilir:
 - 26 hafta (6 ay) içinde bitecek boylar arasından ml (veya g) başına en ucuz olan.

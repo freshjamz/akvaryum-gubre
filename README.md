@@ -110,7 +110,7 @@ Sonra:
 
 Bitkiler (`data/plants.json`) ve yöntem hedefleri (`data/methods.json`) aynı şekilde düzenlenir.
 
-## Mağaza kataloğu (Akvared, Atakan Petshop)
+## Mağaza kataloğu (Akvared, Atakan Petshop, Malawi İzmir, Çikletist Petshop)
 
 `data/magaza-katalogu.json` dosyası **otomatik üretilir**; elle düzenlemeyin.
 
@@ -126,7 +126,7 @@ npm run katalog
 npm test
 ```
 
-Fiyatlar: betik her gübre için ürün sayfasını açıp fiyatı ve stok durumunu okur (önce Atakan Petshop; ürün orada yoksa Akvared). Akvared sayfa başına 30 sn beklemeyi istediği için çalışma uzun sürebilir. Fiyat adımını atlamak için `FIYAT=0 node scripts/katalog.mjs`.
+Fiyatlar: betik her gübre için ürün sayfasını açıp fiyatı ve stok durumunu okur (Atakan Petshop, Malawi İzmir ve Çikletist Petshop'un hepsi; ürün bunlarda yoksa Akvared). Akvared sayfa başına 30 sn beklemeyi istediği için çalışma uzun sürebilir. Fiyat adımını atlamak için `FIYAT=0 node scripts/katalog.mjs`.
 
 Otomatik çalıştırma: depo GitHub'a yüklendiyse `.github/workflows/katalog.yml` her ayın 1'inde betiği çalıştırır. Değişiklik varsa kataloğu ve `sw.js` önbellek numarasını kendisi günceller. Açmak için GitHub'da deponun **Actions** sekmesine girip iş akışlarını etkinleştirin. Elle tetiklemek için: **Actions → Mağaza kataloğu → Run workflow**.
 
