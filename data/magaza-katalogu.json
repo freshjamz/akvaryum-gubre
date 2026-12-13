@@ -1,9 +1,9 @@
 {
  "_aciklama": "OTOMATİK ÜRETİLİR (node scripts/katalog.mjs). Elle düzenlemeyin; değişiklikleri data/plants.json, data/fertilizers.json veya data/cinsler.json dosyasına yapın. Bitki özellikleri cinse göre tahmindir. Gübre içerikleri mağazalarda yayımlanmadığı için boştur.",
- "olusturma": "2026-12-12",
+ "olusturma": "2026-12-13",
  "ozet": {
   "Atakan Petshop": {
-   "urun": 9772,
+   "urun": 9677,
    "bitkiUrunu": 661,
    "gubreUrunu": 106
   },
@@ -11773,7 +11773,7 @@
    "magazalar": [
     {
      "magaza": "Atakan Petshop",
-     "url": "https://atakanpetshop.com/nymphaea-tiger-lotus-sogani-green-saksi-canli-bitki"
+     "url": "https://atakanpetshop.com/nymphaea-tiger-lotus-sogani-green-canli-bitki"
     }
    ]
   },
@@ -14068,78 +14068,6 @@
     {
      "magaza": "Atakan Petshop",
      "url": "https://atakanpetshop.com/sera-florena-100ml-sivi-bitki-gubresi"
-    }
-   ]
-  },
-  {
-   "id": "m-tropical-aqua-plant",
-   "marka": "",
-   "ad": "Tropical Aqua Plant",
-   "tur": "sivi",
-   "yogunluk": null,
-   "icerik": [],
-   "kaynak": "https://atakanpetshop.com/tropical-aqua-plant-100ml-bitki-gubresi",
-   "dogrulama_tarihi": null,
-   "dogrulandi": false,
-   "magazalar": [
-    {
-     "magaza": "Atakan Petshop",
-     "url": "https://atakanpetshop.com/tropical-aqua-plant-100ml-bitki-gubresi"
-    },
-    {
-     "magaza": "Akvared",
-     "url": "https://www.akvared.net/urun/tropical-aqua-plant-100ml-bitki-gubresi"
-    }
-   ]
-  },
-  {
-   "id": "m-tropical-aquaflorin-potassium",
-   "marka": "",
-   "ad": "Tropical Aquaflorin Potassium",
-   "tur": "sivi",
-   "yogunluk": null,
-   "icerik": [],
-   "kaynak": "https://atakanpetshop.com/tropical-aquaflorin-potassium-100ml-bitki-gubresi",
-   "dogrulama_tarihi": null,
-   "dogrulandi": false,
-   "magazalar": [
-    {
-     "magaza": "Atakan Petshop",
-     "url": "https://atakanpetshop.com/tropical-aquaflorin-potassium-100ml-bitki-gubresi"
-    }
-   ]
-  },
-  {
-   "id": "m-tropical-multi-mineral",
-   "marka": "",
-   "ad": "Tropical Multi Mineral",
-   "tur": "sivi",
-   "yogunluk": null,
-   "icerik": [],
-   "kaynak": "https://atakanpetshop.com/tropical-multi-mineral-100ml-bitki-gubresi",
-   "dogrulama_tarihi": null,
-   "dogrulandi": false,
-   "magazalar": [
-    {
-     "magaza": "Atakan Petshop",
-     "url": "https://atakanpetshop.com/tropical-multi-mineral-100ml-bitki-gubresi"
-    }
-   ]
-  },
-  {
-   "id": "m-tropical-multimineral",
-   "marka": "",
-   "ad": "Tropical Multimineral",
-   "tur": "sivi",
-   "yogunluk": null,
-   "icerik": [],
-   "kaynak": "https://www.akvared.net/urun/tropical-multimineral-100ml-bitki-gubresi",
-   "dogrulama_tarihi": null,
-   "dogrulandi": false,
-   "magazalar": [
-    {
-     "magaza": "Akvared",
-     "url": "https://www.akvared.net/urun/tropical-multimineral-100ml-bitki-gubresi"
     }
    ]
   }

@@ -1426,12 +1426,101 @@
           "birim": "mg/ml"
         }
       ],
-      "kaynak": "https://www.petsland.cy/products/ferro-aktiv-chelated-iron-for-plants",
-      "dogrulama_tarihi": "2026-12-11",
-      "dogrulandi": false,
-      "not": "Satıcı beyanı: 10 ml'de 16 mg Fe. Doz: su değişiminde 10 ml / 100 L, en az haftada bir.",
+      "kaynak": "https://tropical.pl/tropical/product/ferro-aktiv",
+      "dogrulama_tarihi": "2026-12-13",
+      "dogrulandi": true,
+      "not": "Üretici: 10 ml'de 16 mg Fe. Doz: her su değişiminde 10 ml / 100 L.",
       "eslesme": [
         "tropical-ferro-aktiv"
+      ]
+    },
+    {
+      "id": "tropical-aqua-plant",
+      "marka": "Tropical",
+      "ad": "Tropical Aqua Plant",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "N",
+          "deger": 11,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "P",
+          "deger": 1,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "K",
+          "deger": 16,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://tropical.pl/tropical/product/aqua-plant",
+      "dogrulama_tarihi": "2026-12-13",
+      "dogrulandi": true,
+      "not": "Üretici: 10 ml'de N 110 mg, P 10 mg, K 160 mg; demir yok (Ferro-Aktiv ile birlikte önerilir). Doz: her su değişiminde 10 ml / 100 L.",
+      "eslesme": [
+        "tropical-aqua-plant"
+      ]
+    },
+    {
+      "id": "tropical-aquaflorin-potassium",
+      "marka": "Tropical",
+      "ad": "Tropical Aquaflorin Potassium",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "K",
+          "deger": 13,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Fe",
+          "deger": 1.2,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.02,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://tropical.pl/tropical/product/aquaflorin-potassium",
+      "dogrulama_tarihi": "2026-12-13",
+      "dogrulandi": true,
+      "not": "Üretici: 10 ml'de K 130 mg, Fe 12 mg, Cu 0,2 mg, Co 0,2 mg, Mn 0,4 mg, Mo 0,5 mg, Zn 0,3 mg (Co, Mn, Mo, Zn hesaplanmaz). N ve P yok. Doz: her su değişiminde 10 ml / 100 L.",
+      "eslesme": [
+        "tropical-aquaflorin-potassium"
+      ]
+    },
+    {
+      "id": "tropical-multimineral",
+      "marka": "Tropical",
+      "ad": "Tropical Multimineral",
+      "tur": "sivi",
+      "yogunluk": null,
+      "icerik": [
+        {
+          "besin": "Fe",
+          "deger": 0.8,
+          "birim": "mg/ml"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.05,
+          "birim": "mg/ml"
+        }
+      ],
+      "kaynak": "https://tropical.pl/tropical/product/multimineral",
+      "dogrulama_tarihi": "2026-12-13",
+      "dogrulandi": true,
+      "not": "Üretici: 10 ml'de Fe 8 mg, Cu 0,5 mg, B 1,2 mg, Co 0,2 mg, Mn 0,3 mg, Mo 0,2 mg, Zn 0,2 mg (B, Co, Mn, Mo, Zn hesaplanmaz). Doz: her su değişiminde 10 ml / 100 L.",
+      "eslesme": [
+        "tropical-multimineral",
+        "tropical-multi-mineral"
       ]
     }
   ]
