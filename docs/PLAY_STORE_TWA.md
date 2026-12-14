@@ -30,7 +30,7 @@ TWA (Trusted Web Activity — Güvenilir Web Etkinliği): web uygulamasını adr
 - [ ] Mağaza kaydı: uygulama adı, kısa açıklama (80 karakter), uzun açıklama, 512×512 simge, 1024×500 öne çıkan görsel, en az 2 telefon ekran görüntüsü.
 - [ ] İçerik derecelendirme anketi.
 - [ ] Hedef kitle ve içerik (çocuklara yönelik değil).
-- [ ] Veri güvenliği (Data safety) formu: "Veri toplanmaz, paylaşılmaz."
+- [ ] Veri güvenliği (Data safety) formu: GoatCounter sayfa görüntüleme sayar (Uygulama etkinliği → sayfa görüntüleme, analiz amaçlı, kimlikle ilişkilendirilmez). Başka veri toplanmaz, paylaşılmaz.
 - [ ] Reklam beyanı: reklam yok.
 - [ ] Uygulama açıklamasına uyarı: "Bu bir başlangıç tahminidir; bitki tepkisine ve test sonuçlarına göre ayarlayın."
 

@@ -4,7 +4,7 @@ Bitkili akvaryumlar için gübre dozu hesaplayan, kurulabilir web uygulaması (P
 
 - Sunucu yok, hesap/giriş yok. Veriler sadece tarayıcıda (localStorage) saklanır.
 - İnternet bağlantısı olmadan da çalışır (ilk açılıştan sonra).
-- Hiçbir harici kütüphane kullanmaz. Analitik, reklam, gizli anahtar yoktur.
+- Hiçbir harici kütüphane kullanmaz. Reklam ve gizli anahtar yoktur. Tek dış betik: GoatCounter ziyaret sayacı (çerezsiz, kişisel veri tutmaz, panel herkese kapalı).
 - Hesap yöntemi ve kaynaklar: [docs/HESAP_MODELI.md](docs/HESAP_MODELI.md)
 - Sonraki sürüm planı: [docs/SONRAKI_SURUM.md](docs/SONRAKI_SURUM.md)
 - Test senaryoları: [docs/TEST_SENARYOLARI.md](docs/TEST_SENARYOLARI.md)
