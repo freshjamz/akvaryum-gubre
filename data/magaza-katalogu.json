@@ -20123,6 +20123,94 @@
     "fiyat": 287.73,
     "stokta": true
    }
+  ],
+  "m-lab-formula-macro-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-macro-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 231.6,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-macro-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 386,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-micro-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-micro-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 231.6,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-micro-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 386,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-organic-plant-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-organic-plant-fertilizer-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 154.4,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-organic-plant-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 231.6,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-organic-plant-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 386,
+    "stokta": true
+   }
+  ],
+  "m-lab-formula-plant-fertilizer": [
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-plant-fertilizer-100ml",
+    "miktar": 100,
+    "birim": "ml",
+    "fiyat": 154.4,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-plant-fertilizer-200ml",
+    "miktar": 200,
+    "birim": "ml",
+    "fiyat": 231.6,
+    "stokta": true
+   },
+   {
+    "magaza": "Akvared",
+    "url": "https://www.akvared.net/urun/lab-formula-plant-fertilizer-400ml",
+    "miktar": 400,
+    "birim": "ml",
+    "fiyat": 386,
+    "stokta": true
+   }
   ]
  }
 }
