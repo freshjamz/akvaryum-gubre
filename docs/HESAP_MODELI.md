@@ -312,7 +312,7 @@ Ekranda her zaman: **"Bu bir başlangıç tahminidir; bitki tepkisine ve test so
 3. Puan: hedefi olan her besin için x = etkin / hedef; x < 0,8 ise x, 0,8–1,25 ise 1, 1,25–2 ise 0,4, daha fazlaysa −0,5. Ağırlıklar NO3, PO4, K, Fe 1; Mg 0,5; Ca 0,25. Karides/salyangoz varken bakır uyarısı −1, birikim uyarısı −0,5, ilk üründen sonraki her ürün −0,15.
 4. İlk 3 set gösterilir; seçilmiş bir setle 2+ ürünü ortak olan set atlanır. Tek ürünlü en iyi set listede yoksa eklenir.
 
-Öneri sıralaması fiyata bakmaz; son taramada hiçbir mağazada stokta olmayan gübre öneriye girmez, yerine stoktaki alternatifler denenir. Kullanıcının koruduğu gübreler ve stok bilgisi olmayan gübreler elenmez. Puan ağırlıkları [doğrulanmadı]: deneyimle seçildi, kaynak yok.
+Öneri sıralaması fiyata bakmaz; son taramada hiçbir mağazada stokta olmayan veya hiç satılmayan gübre öneriye girmez, yerine stoktaki alternatifler denenir. Kullanıcının koruduğu ve kendi eklediği gübreler elenmez; fiyat verisi yüklenemezse hiçbir gübre elenmez. Puan ağırlıkları [doğrulanmadı]: deneyimle seçildi, kaynak yok.
 
 ### Elimdeki gübreyi koruyarak tamamlama (2026-12-11)
 

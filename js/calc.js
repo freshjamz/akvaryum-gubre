@@ -253,8 +253,10 @@ function planScore(plan, tank) {
 // Tüm tekli ve ikili setleri, sonra en iyi setlere birer ürün ekleyerek 3 ve 4 ürünlü setleri dener; her seti computePlan ile hesaplar.
 // sabit: kullanıcının elindeki gübreler (tank.gubreler biçiminde {id, ana}); her sette kalır, öneri yalnızca eksikleri tamamlar.
 // Sabit gübreler doğrulanmamış olsa da kullanılır ve doz üst sınırına takılmaz (şişe zaten elde).
-// Fiyat kaydı olan ama hiçbir mağazada stokta olmayan gübre önerilmez. Kaydı olmayanın stoku bilinmez; elenmez.
-export const stoktaOlabilir = (boylar) => !boylar?.length || boylar.some((x) => x.stokta);
+// Öneriye yalnızca son taramada en az bir mağazada stokta olan gübreler girer. muaf: elenmeyecek id'ler
+// (kullanıcının koruduğu ve kendi eklediği gübreler). Fiyat verisi hiç yüklenemediyse kimse elenmez.
+export const satistakiler = (ferts, fiyat, muaf = new Set()) => (Object.keys(fiyat).length
+  ? ferts.filter((f) => muaf.has(f.id) || fiyat[f.id]?.some((x) => x.stokta)) : ferts);
 
 export function recommendFerts({ tank, methods, ferts, plants, sabit = [] }, limit = 3) {
   const gh = tank.musluk?.GH;

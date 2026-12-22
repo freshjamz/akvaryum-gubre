@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, stoktaOlabilir } from '../js/calc.js';
+import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, satistakiler } from '../js/calc.js';
 
 test('migrateSelections: kaldırılan DIY tuz seçimden düşer, kullanıcının kendi kaydı kalır', () => {
   const tanklar = [{ gubreler: [{ id: 'diy-kno3' }, { id: 'diy-csmb' }, { id: 'x' }] }];
@@ -241,9 +241,10 @@ test('computePlan: kırmızı bitki Fe hedefini artırır, ışık yetmezse art�
   assert.ok(q.warnings.some((w) => w.kod === 'isikYetersiz') && !q.warnings.some((w) => w.kod === 'kirmiziFe'));
 });
 
-test('stoktaOlabilir: yalnızca bütün boyları stoksuz olan gübre elenir', () => {
-  assert.equal(stoktaOlabilir([{ stokta: false }, { stokta: false }]), false);
-  assert.equal(stoktaOlabilir([{ stokta: false }, { stokta: true }]), true);
-  assert.equal(stoktaOlabilir([]), true);
-  assert.equal(stoktaOlabilir(undefined), true);
+test('satistakiler: stoksuz ve satılmayan gübre elenir; muaf olan ve veri yokken hepsi kalır', () => {
+  const f = ['var', 'stoksuz', 'satilmiyor'].map((id) => ({ id }));
+  const fiyat = { var: [{ stokta: false }, { stokta: true }], stoksuz: [{ stokta: false }] };
+  assert.deepEqual(satistakiler(f, fiyat).map((x) => x.id), ['var']);
+  assert.deepEqual(satistakiler(f, fiyat, new Set(['satilmiyor'])).map((x) => x.id), ['var', 'satilmiyor']);
+  assert.equal(satistakiler(f, {}).length, 3);
 });
