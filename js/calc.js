@@ -133,9 +133,10 @@ export function computePlan({ tank, methods, ferts, plants }) {
       const p = fertProfile(f);
       const sel = (tank.gubreler || []).find((g) => g.id === f.id);
       const lead = sel?.ana && p.mg[sel.ana] > 0 ? sel.ana : defaultLead(p.mg);
-      return { f, p, lead };
+      return { f, p, lead, elle: sel?.doz > 0 ? sel.doz : null };
     })
-    .sort((a, b) => leadIndex(a.lead) - leadIndex(b.lead));
+    // Elle dozlu gübreler önce eklenir; diğerleri kalan eksiği tamamlar.
+    .sort((a, b) => (b.elle ? 1 : 0) - (a.elle ? 1 : 0) || leadIndex(a.lead) - leadIndex(b.lead));
 
   for (const it of items) {
     const { f, p } = it;
@@ -152,10 +153,13 @@ export function computePlan({ tank, methods, ferts, plants }) {
     const strict = strictAll.filter((n) => !filled.includes(n));
     const pool = strict.length ? strict : withTarget.filter((n) => !filled.includes(n));
     const lead = userLead && p.mg[userLead] > 0 ? userLead
+      : it.elle ? it.lead
       : pool.length ? pool.reduce((a, b) => (dose(b) < dose(a) ? b : a)) : it.lead;
     let weekly = 0;
     let sinir = null;
-    if (lead && required[lead] != null) {
+    if (it.elle) {
+      weekly = it.elle; // kullanıcının girdiği haftalık doz aynen kullanılır
+    } else if (lead && required[lead] != null) {
       weekly = dose(lead);
       if (!userLead && !strict.length && filled.length && weekly > 0) {
         for (const n of filled) {
@@ -174,7 +178,7 @@ export function computePlan({ tank, methods, ferts, plants }) {
     const days = method.takvim.hepsi || (lead === 'Fe' ? method.takvim.mikro : method.takvim.makro);
     doses.push({
       id: f.id, ad: f.ad, birim: f.tur === 'toz' ? 'g' : 'ml', ana: lead,
-      haftalik: weekly, sinir, dozBasi: days.length ? weekly / days.length : 0, gunler: days, ppm: ppmAdded,
+      haftalik: weekly, sinir, elle: !!it.elle, dozBasi: days.length ? weekly / days.length : 0, gunler: days, ppm: ppmAdded,
       dogrulandi: !!f.dogrulandi, yogunlukVarsayildi: p.densityAssumed, cu: p.mg.Cu > 0,
     });
   }

@@ -105,6 +105,19 @@ test('doz formülü: 10 ppm × 100 L / 10 mg/ml = 100 ml/hafta, 2 doz', () => {
   assert.deepEqual(p.doses[0].gunler, [0, 3]);
 });
 
+test('elle doz: girilen haftalık doz aynen kullanılır, diğer gübre kalan eksiği tamamlar', () => {
+  const B = { id: 'b', ad: 'B', tur: 'sivi', yogunluk: 1, dogrulandi: true, icerik: [{ besin: 'NO3', deger: 10, birim: 'mg/ml' }] };
+  // B listede önce gelse de elle dozlu A önce eklenir: A 40 ml -> 4 ppm, B kalan 6 ppm -> 60 ml.
+  const p = plan(base({ gubreler: [{ id: 'b' }, { id: 'a', doz: 40 }] }), [B, NO3FERT]);
+  const a = p.doses.find((d) => d.id === 'a');
+  const b = p.doses.find((d) => d.id === 'b');
+  assert.equal(a.haftalik, 40);
+  assert.equal(a.elle, true);
+  assert.equal(a.dozBasi, 20);
+  near(b.haftalik, 60);
+  assert.equal(b.elle, false);
+});
+
 test('birikim: Tom Barr örneği — haftada 10 ppm, %50 değişim -> 20 ppm', () => {
   assert.equal(plan(base()).rows.find((r) => r.besin === 'NO3').birikim, 20);
 });

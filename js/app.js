@@ -48,7 +48,7 @@ function cleanTank(x) {
     musluk: Object.fromEntries(['NO3', 'PO4', 'K', 'Fe', 'Ca', 'Mg', 'GH', 'KH'].map((k) => [k, num(x.musluk?.[k], 0, 1000)])),
     canlilar: { karides: !!x.canlilar?.karides, salyangoz: !!x.canlilar?.salyangoz },
     gubreler: Array.isArray(x.gubreler)
-      ? x.gubreler.filter((g) => g && typeof g.id === 'string').map((g) => ({ id: g.id, ana: LEAD_ORDER.includes(g.ana) ? g.ana : null }))
+      ? x.gubreler.filter((g) => g && typeof g.id === 'string').map((g) => ({ id: g.id, ana: LEAD_ORDER.includes(g.ana) ? g.ana : null, doz: Number(g.doz) > 0 ? Math.min(Number(g.doz), 10000) : null }))
       : [],
     yontem: pick(x.yontem, ['otomatik', 'EI', 'HIGHTECH', 'PPS', 'LEAN', 'LOWTECH'], 'otomatik'),
   };
@@ -205,6 +205,11 @@ function renderFerts() {
                 el('option', { value: '' }, '—'),
                 present.map((n) => el('option', { value: n, selected: sel.ana === n }, n))))
           : null,
+        sel && f.icerik.length
+          ? el('label', {}, t('elleDoz', { b: f.tur === 'toz' ? 'g' : 'ml' }),
+              el('input', { type: 'number', min: '0', step: '0.1', inputmode: 'decimal', value: sel.doz ?? '', placeholder: t('otomatikDoz'), style: 'width:7em',
+                onchange: (e) => { const v = Number(String(e.target.value).replace(',', '.')); sel.doz = v > 0 ? Math.min(v, 10000) : null; changed(); } }))
+          : null,
         el('button', { type: 'button', class: 'ghost small', onclick: () => openEditor(f) }, f.icerik.length ? t('duzenle') : t('icerikGir'))));
   });
   $('#gubreListe').replaceChildren(...items, moreNote(more) ?? '');
@@ -235,9 +240,9 @@ function renderResult() {
     out.push(el('h3', {}, t('dozlar')));
     for (const d of plan.doses) {
       out.push(el('div', { class: 'dose' },
-        el('strong', {}, d.ad), d.dogrulandi ? null : el('span', { class: 'badge' }, t('dogrulanmadiEtiket')),
+        el('strong', {}, d.ad), d.dogrulandi ? null : el('span', { class: 'badge' }, t('dogrulanmadiEtiket')), d.elle ? el('span', { class: 'badge' }, t('elleEtiket')) : null,
         el('div', {}, el('span', { class: 'big' }, fmtDose(d.dozBasi, d.birim)), ` × ${d.gunler.length} · ${t('haftalik')}: ${fmtDose(d.haftalik, d.birim)}`),
-        el('div', { class: 'hint' }, `${t('gunler')}: ${d.gunler.map((g) => t('gun' + g)).join(', ')}${d.ana ? ` · ${t('anaBesin')}: ${d.ana}` : ''}`)));
+        el('div', { class: 'hint' }, `${t('gunler')}: ${d.gunler.map((g) => t('gun' + g)).join(', ')}${d.ana && !d.elle ? ` · ${t('anaBesin')}: ${d.ana}` : ''}`)));
     }
   }
 

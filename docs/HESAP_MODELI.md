@@ -231,6 +231,8 @@ Işık PAR ile girilirse: `< 30` düşük, `30–60` orta, `> 60` yüksek (subst
 
 Her gübrenin dozu bir **ana besine** göre bulunur. Kullanıcı ana besini kendisi seçebilir ("Dozu şu besine göre ayarla").
 
+**Elle doz (2026-12-22):** Kullanıcı bir gübrenin haftalık dozunu (ml veya g) kendisi girebilir. Bu doz aynen kullanılır, ana besin hesabı yapılmaz ve sonuçta "elle girildi" etiketi görünür. Elle dozlu gübreler önce eklenir; diğer gübreler kalan eksiği tamamlar. Elle doz hedefi aşarsa tabloda "fazla" görünür, doz kısılmaz. Gübre önerisinde "Elimdeki gübreleri koru" seçiliyse elle doz da korunur.
+
 **Sıralama:** Gübreler şu sırayla işlenir (içerdikleri besinlerden ilkine göre): **PO4 → NO3 → Fe → Mg → Ca → K**. K en sonda; çünkü KNO3 ve KH2PO4 zaten K verir, K2SO4 sadece eksik K'yı tamamlar.
 
 **Varsayılan ana besin (2026-12-07 değişikliği):** Kullanıcı seçmediyse, gübrenin içerdiği ve yöntemde hedefi olan besinler arasından **hedefine en küçük dozla ulaşan** (sınırlayan) besin seçilir. Böylece varsayılan dozda **hiçbir besin hedefini aşmaz**; diğerleri "eksik" görünebilir.

@@ -52,6 +52,9 @@ export default {
 
   bolumGubre: 'Kullandığım gübreler',
   anaBesin: 'Dozu şu besine göre ayarla',
+  elleDoz: 'Haftalık doz ({b})',
+  otomatikDoz: 'otomatik',
+  elleEtiket: 'elle girildi',
   elleGubre: '+ Elle gübre ekle',
   icerikGir: 'Etiketten içerik gir',
   duzenle: 'Düzenle',
