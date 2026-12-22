@@ -238,20 +238,30 @@
       "yogunluk": null,
       "icerik": [
         {
-          "besin": "K",
-          "deger": 12,
-          "birim": "mg/ml"
+          "besin": "K2O",
+          "deger": 1.3,
+          "birim": "%"
+        },
+        {
+          "besin": "MgO",
+          "deger": 0.79,
+          "birim": "%"
         },
         {
           "besin": "Fe",
-          "deger": 1.5,
-          "birim": "mg/ml"
+          "deger": 0.133,
+          "birim": "%"
+        },
+        {
+          "besin": "Cu",
+          "deger": 0.002,
+          "birim": "%"
         }
       ],
-      "kaynak": "https://www.dennerle.com/",
-      "dogrulama_tarihi": "2026-12-11",
-      "dogrulandi": false,
-      "not": "Üretim durduruldu (yerine Plant Care Pro). Üretici sayfası kaldırıldı; satıcı alıntısı: 10 ml / 100 L ile K 1,2 mg/l ve Fe 0,15 mg/l. N ve P değeri hiç yayımlanmadı."
+      "kaynak": "https://online.fliphtml5.com/sisru/emzf/",
+      "dogrulama_tarihi": "2026-12-22",
+      "dogrulandi": true,
+      "not": "Dennerle kataloğu (s. 33), yasal beyan; katalog üçüncü taraf bir sitede barınıyor. Katalog yoğunluk vermiyor. Üretim durduruldu (yerine Plant Care Pro). Satıcı alıntısı 10 ml / 100 L ile K 1,2 ve Fe 0,15 mg/l der; beyanla yaklaşık tutarlı."
     },
     {
       "id": "creaqua-makro",
@@ -1673,10 +1683,10 @@
           "birim": "mg/ml"
         }
       ],
-      "kaynak": "https://www.aquaristikshop.com/aquaristic/JBL-ProScape-K-Macroelements/125418/",
-      "dogrulama_tarihi": null,
-      "dogrulandi": false,
-      "not": "Satıcı beyanı: 1 ml, 50 mg potasyum içerir. Üretici kılavuzuna ulaşılamadı.",
+      "kaynak": "https://www.jbl.de/en-au/productsv2/download_instruction_manual_pdf/25017141",
+      "dogrulama_tarihi": "2026-12-22",
+      "dogrulandi": true,
+      "not": "Üretici kullanım kılavuzu: 1 ml, 50 mg potasyum içerir. Yoğunluk kılavuzdan: 268,1 g / 250 ml. Yasal beyan %6 K2O (yaklaşık 53 mg/ml K); aradaki fark yuvarlamadan olabilir.",
       "eslesme": [
         "jbl-proscape-k-macroelementler"
       ]
