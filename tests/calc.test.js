@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections } from '../js/calc.js';
+import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, stoktaOlabilir } from '../js/calc.js';
 
 test('migrateSelections: kaldırılan DIY tuz seçimden düşer, kullanıcının kendi kaydı kalır', () => {
   const tanklar = [{ gubreler: [{ id: 'diy-kno3' }, { id: 'diy-csmb' }, { id: 'x' }] }];
@@ -239,4 +239,11 @@ test('computePlan: kırmızı bitki Fe hedefini artırır, ışık yetmezse art�
   const q = run2({ isik: { seviye: 'dusuk' } });
   near(q.targets.Fe.deger, 0.1);
   assert.ok(q.warnings.some((w) => w.kod === 'isikYetersiz') && !q.warnings.some((w) => w.kod === 'kirmiziFe'));
+});
+
+test('stoktaOlabilir: yalnızca bütün boyları stoksuz olan gübre elenir', () => {
+  assert.equal(stoktaOlabilir([{ stokta: false }, { stokta: false }]), false);
+  assert.equal(stoktaOlabilir([{ stokta: false }, { stokta: true }]), true);
+  assert.equal(stoktaOlabilir([]), true);
+  assert.equal(stoktaOlabilir(undefined), true);
 });

@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: internet varken her zaman sunucudaki güncel dosya alınır ve önbelleğe yazılır;
 // internet yoksa önbellekteki kopya verilir. Yeni sürüm yayınlarken CACHE numarasını artırın.
-const CACHE = 'akvaryum-gubre-v20';
+const CACHE = 'akvaryum-gubre-v21';
 const FILES = [
   './', 'index.html', 'css/style.css', 'js/app.js', 'js/calc.js', 'js/units.js', 'lang/tr.js',
   'data/methods.json', 'data/fertilizers.json', 'data/plants.json', 'data/magaza-katalogu.json',

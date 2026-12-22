@@ -106,7 +106,8 @@ export function fiyatOf(html, magaza) {
     const m = html.match(/"@type":"Offer"[^}]*?"price":"([\d.]+)"[^}]*?"availability":"https:\/\/schema\.org\/(\w+)"/);
     return m ? { fiyat: +m[1], stokta: m[2] === 'InStock' } : null;
   }
-  const m = html.match(/class="product-price[^"]*">\s*([\d.]+,\d{2}) TL/);
+  // Akvared: "1.082,50 TL" veya "₺154,40"; indirimde güncel fiyat product-price-new kutusundadır.
+  const m = html.match(/class="product-price-new[^"]*">\s*₺?\s*([\d.]+,\d{2})/) || html.match(/class="product-price[^"]*">\s*₺?\s*([\d.]+,\d{2})/);
   return m ? { fiyat: +m[1].replace(/\./g, '').replace(',', '.'), stokta: !/Tükendi|Stokta yok/i.test(html) } : null;
 }
 

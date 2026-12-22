@@ -135,7 +135,7 @@ export default {
   fiyatNot: 'Fiyatlar {t} tarihinde Atakan Petshop, Malawi İzmir ve Çikletist Petshop (ürün bunlarda yoksa Akvared) ürün sayfalarından alındı; öneride en uygun şişe bütün mağazalar arasından seçilir. Güncel fiyat için ürün sayfasına bakın.',
   satildigiYer: 'Satıldığı yer',
   oneriBaslik: 'Gübre önerisi',
-  oneriAcikla: 'Seçtiğiniz bitkilere, ışığa, CO2\'ye ve musluk suyuna göre hangi gübrelerin hedeflere en iyi uyduğunu hesaplar. Yalnızca içeriği üreticiden doğrulanmış gübreler denenir; mağazada bulunabilirliğe bakılmaz.',
+  oneriAcikla: 'Seçtiğiniz bitkilere, ışığa, CO2\'ye ve musluk suyuna göre hangi gübrelerin hedeflere en iyi uyduğunu hesaplar. Yalnızca içeriği üreticiden doğrulanmış gübreler denenir. Son fiyat taramasında hiçbir mağazada stokta olmayan gübreler önerilmez; elinizdekiler korunur.',
   oneriBitkiYok: 'Henüz bitki seçmediniz; öneri ortalama bir bitki yüküne göre yapılır.',
   oneriGoster: 'Gübre öner',
   oneriGizle: 'Öneriyi gizle',

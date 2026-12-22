@@ -1,5 +1,5 @@
 import tr from '../lang/tr.js';
-import { computePlan, netVolume, LEAD_ORDER, suggestMethod, lightLevel, migrateSelections, recommendFerts } from './calc.js';
+import { computePlan, netVolume, LEAD_ORDER, suggestMethod, lightLevel, migrateSelections, recommendFerts, stoktaOlabilir } from './calc.js';
 import { LABEL_FORMS, UNITS, fertProfile } from './units.js';
 
 const t = (k, v = {}) => String(tr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
@@ -285,7 +285,9 @@ function renderOneri() {
     if (elde.length) out.push(el('label', { class: 'check' },
       el('input', { type: 'checkbox', checked: koru, onchange: (e) => { oneriKoru = e.target.checked; renderOneri(); } }),
       ' ' + t('oneriKoru', { ad: elde.map((g) => ad(g.id)).join(', ') })));
-    const recs = recommendFerts({ tank: tk, methods: db.methods, ferts, plants: db.plants, sabit: koru ? elde : [] });
+    // Korunan (elimdeki) gübre mağazada stoksuz olsa da kalır.
+    const adaylar = ferts.filter((f) => stoktaOlabilir(fiyatlar(f.id)) || (koru && elde.some((g) => g.id === f.id)));
+    const recs = recommendFerts({ tank: tk, methods: db.methods, ferts: adaylar, plants: db.plants, sabit: koru ? elde : [] });
     if (!recs.length) out.push(el('p', {}, t('oneriYok')));
     recs.forEach((r, i) => out.push(el('div', { class: 'dose' },
       el('strong', {}, t('oneriSecenek', { n: i + 1 })),

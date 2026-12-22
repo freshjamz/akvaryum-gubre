@@ -16,6 +16,8 @@ test('fiyatOf: Atakan schema.org Offer ve Akvared fiyat kutusu', () => {
   assert.deepEqual(fiyatOf(at, 'Atakan Petshop'), { fiyat: 156.21, stokta: false });
   const ak = '<div class="product-price-old">\n                1.082,50 TL\n</div>';
   assert.deepEqual(fiyatOf(ak, 'Akvared'), { fiyat: 1082.5, stokta: true });
+  const yeni = '<div class="product-price-old">\n ₺200,00\n</div><div class="product-price-new">\n ₺154,40\n</div>';
+  assert.deepEqual(fiyatOf(yeni, 'Akvared'), { fiyat: 154.4, stokta: true });
 });
 
 test('fiyatOf: Malawi İzmir (ikas) ve Çikletist (Ticimax, KDV dahil metin)', () => {
