@@ -1,5 +1,5 @@
 import tr from '../lang/tr.js';
-import { computePlan, netVolume, LEAD_ORDER, suggestMethod, lightLevel, migrateSelections, recommendFerts, satistakiler } from './calc.js';
+import { computePlan, netVolume, LEAD_ORDER, suggestMethod, lightLevel, migrateSelections, recommendFerts, satistakiler, yeterSureler } from './calc.js';
 import { LABEL_FORMS, UNITS, fertProfile } from './units.js';
 
 const t = (k, v = {}) => String(tr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
@@ -152,6 +152,9 @@ function enIyiBoy(id, haftalik, birim) {
   if (!yeter.length) return olculu[0]; // en küçük boy (liste küçükten büyüğe)
   return yeter.reduce((a, b) => (b.fiyat / b.miktar < a.fiyat / a.miktar ? b : a));
 }
+// Elle girilen dozda her şişe boyunun kaç hafta yettiği.
+const sureText = (d) => yeterSureler(fiyatlar(d.id), d.haftalik, d.birim)
+  .map((x) => `${fmt(x.miktar, 0)} ${d.birim} ${x.hafta < 1 ? t('birHaftadanAz') : t('yaklasikHafta', { n: Math.floor(x.hafta) })}`).join(' · ');
 // Bütün boylar mağazaya göre gruplu (sıralama kararlı: mağaza içinde küçükten büyüğe).
 const fiyatMeta = (f) => {
   const l = [...fiyatlar(f.id)].sort((a, b) => a.magaza.localeCompare(b.magaza, 'tr'));
@@ -242,7 +245,8 @@ function renderResult() {
       out.push(el('div', { class: 'dose' },
         el('strong', {}, d.ad), d.dogrulandi ? null : el('span', { class: 'badge' }, t('dogrulanmadiEtiket')), d.elle ? el('span', { class: 'badge' }, t('elleEtiket')) : null,
         el('div', {}, el('span', { class: 'big' }, fmtDose(d.dozBasi, d.birim)), ` × ${d.gunler.length} · ${t('haftalik')}: ${fmtDose(d.haftalik, d.birim)}`),
-        el('div', { class: 'hint' }, `${t('gunler')}: ${d.gunler.map((g) => t('gun' + g)).join(', ')}${d.ana && !d.elle ? ` · ${t('anaBesin')}: ${d.ana}` : ''}`)));
+        el('div', { class: 'hint' }, `${t('gunler')}: ${d.gunler.map((g) => t('gun' + g)).join(', ')}${d.ana && !d.elle ? ` · ${t('anaBesin')}: ${d.ana}` : ''}`),
+        d.elle ? el('div', { class: 'hint' }, `${t('neKadarYeter')}: ${sureText(d)}`) : null));
     }
   }
 

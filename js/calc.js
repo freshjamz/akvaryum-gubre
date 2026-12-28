@@ -315,3 +315,10 @@ export function recommendFerts({ tank, methods, ferts, plants, sabit = [] }, lim
   return out.map((r) => ({ ids: [...fixed.map((g) => g.id), ...r.set.map((f) => f.id)], ekler: r.set.map((f) => f.id),
     secim: [...held, ...r.set.map((f) => ({ id: f.id, ana: null }))], puan: r.puan, plan: r.plan }));
 }
+
+// Bilinen her şişe boyu verilen haftalık dozda kaç hafta yeter; boy bilinmiyorsa 100 ml / 100 g için hesaplanır.
+export function yeterSureler(boylar, haftalik, birim) {
+  if (!(haftalik > 0)) return [];
+  const m = [...new Set(boylar.filter((x) => x.miktar > 0 && x.birim === birim).map((x) => x.miktar))].sort((a, b) => a - b);
+  return (m.length ? m : [100]).map((miktar) => ({ miktar, hafta: miktar / haftalik }));
+}

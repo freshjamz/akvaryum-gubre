@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, satistakiler } from '../js/calc.js';
+import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, satistakiler, yeterSureler } from '../js/calc.js';
 
 test('migrateSelections: kaldırılan DIY tuz seçimden düşer, kullanıcının kendi kaydı kalır', () => {
   const tanklar = [{ gubreler: [{ id: 'diy-kno3' }, { id: 'diy-csmb' }, { id: 'x' }] }];
@@ -247,4 +247,11 @@ test('satistakiler: stoksuz ve satılmayan gübre elenir; muaf olan ve veri yokk
   assert.deepEqual(satistakiler(f, fiyat).map((x) => x.id), ['var']);
   assert.deepEqual(satistakiler(f, fiyat, new Set(['satilmiyor'])).map((x) => x.id), ['var', 'satilmiyor']);
   assert.equal(satistakiler(f, {}).length, 3);
+});
+
+test('yeterSureler: her boy bir kez, küçükten büyüğe; boy bilinmiyorsa 100; doz yoksa boş', () => {
+  const b = [{ miktar: 500, birim: 'ml' }, { miktar: 250, birim: 'ml' }, { miktar: 500, birim: 'ml' }, { miktar: 50, birim: 'g' }, { fiyat: 1 }];
+  assert.deepEqual(yeterSureler(b, 25, 'ml'), [{ miktar: 250, hafta: 10 }, { miktar: 500, hafta: 20 }]);
+  assert.deepEqual(yeterSureler([], 25, 'g'), [{ miktar: 100, hafta: 4 }]);
+  assert.deepEqual(yeterSureler(b, 0, 'ml'), []);
 });
