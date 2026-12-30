@@ -24,7 +24,7 @@ Girdi: brüt 60 L (net boş), %30 su değişimi, düşük ışık, CO2 yok, Anub
 
 ## Senaryo 2 — 120 L likit karbon, Lean, KNO3 + KH2PO4 + CSM+B
 
-Girdi: brüt 120, net 100 L, %40 su değişimi, orta ışık, likit karbon, Rotala rotundifolia + Hygrophila polysperma + Echinodorus, yoğunluk orta, musluk NO3 5, PO4 0, K 2.
+Girdi: brüt 120, net 100 L, %40 su değişimi, orta ışık (8 saat), likit karbon, Rotala rotundifolia + Hygrophila polysperma + Echinodorus, yoğunluk orta, musluk NO3 5, PO4 0, K 2.
 
 1. Yöntem: likit + orta ışık → **Lean**. Yük = (0.5 + (1 + 1 + 0.5)/3) / 2 = **0.6667**.
 2. Hedefler: NO3 5 + 0.6667 × 5 = **8.333**; PO4 **0.833**; K **8.333**; Fe **0.0833**; Mg **2.333**.
@@ -38,7 +38,7 @@ Girdi: brüt 120, net 100 L, %40 su değişimi, orta ışık, likit karbon, Rota
 
 ## Senaryo 3 — 288 L basınçlı CO2, EI, 5 DIY tuz, karidesli
 
-Girdi: brüt 288 L (net boş), %50 su değişimi, yüksek ışık, basınçlı CO2 (damla testi yeşil), bitki seçilmedi, yoğunluk sık, musluk boş, karides var.
+Girdi: brüt 288 L (net boş), %50 su değişimi, orta ışık (8 saat), basınçlı CO2 (damla testi yeşil), bitki seçilmedi, yoğunluk sık, musluk boş, karides var.
 
 1. V = 288 × 0.8 = **230.4 L**. Yöntem: **EI**. Yük = (1 + 0.5) / 2 = **0.75**.
 2. Hedefler: NO3 **27.5**, PO4 **5.25**, K **27.5**, Fe **0.525**, Mg **12.5**, Ca 25.
@@ -55,7 +55,7 @@ Girdi: brüt 288 L (net boş), %50 su değişimi, yüksek ışık, basınçlı C
 
 ## Son çalıştırma
 
-`npm test` — 2026-12-28: **80 test, 80 başarılı, 0 başarısız, 0 atlandı.** (+5: `tests/katalog.test.js`, mağaza kataloğu sınıflandırması ve şeması)
+`npm test` — 2026-12-30: **82 test, 82 başarılı, 0 başarısız, 0 atlandı.** (+5: `tests/katalog.test.js`, mağaza kataloğu sınıflandırması ve şeması)
 
 | Dosya | Ne test ediyor |
 |---|---|

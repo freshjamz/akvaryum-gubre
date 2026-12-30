@@ -105,7 +105,7 @@ Bu bir **üst sınırdır**; bitkiler tükettiği için gerçek değer daha dü�
 ### 3.5 Hedefin aralık içindeki yeri
 Her yöntemin bir **alt–üst** aralığı vardır. Hedef nokta, bitki yükü puanına göre seçilir:
 ```
-yük = (yoğunluk_puanı + büyüme_puanı) / 2      // 0 ile 1 arası
+yük = (yoğunluk_puanı + büyüme_puanı) / 2 × ışık_katsayısı      // en çok 1; ışık katsayısı: 3.6b
 yoğunluk: az = 0, orta = 0.5, sık = 1
 büyüme:   seçili bitkilerin ortalaması (yavaş = 0, orta = 0.5, hızlı = 1); bitki seçilmediyse 0.5
 hedef = alt + yük × (üst − alt)
@@ -119,6 +119,16 @@ etkin büyüme = büyüme_puanı − 0.5 × (bitkinin ışığı − akvaryumun 
 ```
 Örnek: hızlı (1) + yüksek ışık isteyen Rotala 'H'ra', orta ışıkta 0.5, düşük ışıkta 0 sayılır. Bu bitkiler için "ışık yetersiz" uyarısı çıkar.
 **[doğrulanmadı]** Basamak başına 0.5 bizim seçimimizdir.
+
+### 3.6b Işık şiddeti ve süresi (2026-12-30)
+Işık azaldıkça bitki daha az besin tüketir. Bitki yükü günlük ışık miktarıyla çarpılır:
+```
+ışık_katsayısı = (PAR / 45) × (günlük saat / 8)      // orta ışık, 8 saat = 1
+```
+- PAR girilmediyse seviyenin temsilî değeri kullanılır: düşük 20, orta 45, yüksek 80. Süre boşsa 8 saat sayılır.
+- PPS-Pro'nun hedefleri zaten ışığa göre ayrıdır; orada yalnızca süre kısmı (saat / 8) kullanılır.
+- Hedef yöntemin aralığından çıkmaz. Yük 0 ise (seyrek ve yavaş bitkiler) hedef zaten alt sınırdadır, ışıkla değişmez.
+- **[doğrulanmadı]** Doğrusal ilişki ve temsilî PAR değerleri bizim seçimimizdir.
 
 ### 3.7 Bitkiye özel besin ihtiyacı (2026-12-11)
 Her besinin hedefi, seçili bitkilerin ortalama çarpanıyla çarpılır:

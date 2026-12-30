@@ -39,6 +39,16 @@ export function plantLoad(density, plants, light) {
   return ((SCORE[density] ?? 0.5) + growth) / 2;
 }
 
+// Günlük ışık (şiddet × süre) arttıkça bitki daha çok besin tüketir. Orta ışık (PAR 45), 8 saat = 1.
+// Yöntemin hedefleri zaten ışığa göre ayrıysa (PPS-Pro) şiddet ikinci kez sayılmaz, yalnızca süre sayılır.
+// [doğrulanmadı] doğrusal ilişki ve seviyelerin temsilî PAR değerleri bizim seçimimizdir.
+const LEVEL_PAR = { dusuk: 20, orta: 45, yuksek: 80 };
+export function lightFactor(isik = {}, method = {}) {
+  const sure = (Number(isik.saat) || 8) / 8;
+  if (method.hedefIsik) return sure;
+  return (sure * (Number(isik.par) || LEVEL_PAR[lightLevel(isik)])) / LEVEL_PAR.orta;
+}
+
 // Bitkiye özel besin ihtiyacı: bitki kaydındaki ihtiyac çarpanı; yoksa kırmızı bitkide Fe × RED_FE.
 // [doğrulanmadı] Kırmızı bitkilerin rengi için demir genelde aralığın üstünde verilir; 1.5 kat bizim seçimimizdir.
 // Işığı yetmeyen kırmızı bitki renklenmez, ekstra demir verilmez. Düşük ışık bitkilerinin (Bucephalandra, Cryptocoryne gibi)
@@ -110,7 +120,7 @@ export function computePlan({ tank, methods, ferts, plants }) {
   const methodId = tank.yontem && tank.yontem !== 'otomatik' ? tank.yontem : onerilen;
   const method = methods[methodId];
   const chosen = plants.filter((p) => (tank.bitkiler || []).includes(p.id));
-  const load = plantLoad(tank.yogunluk, chosen, light);
+  const load = Math.min(1, plantLoad(tank.yogunluk, chosen, light) * lightFactor(tank.isik, method));
   const targets = targetsFor(method, light, load);
   // Hedef, seçili bitkilerin ortalama özel ihtiyacıyla çarpılır (ör. kırmızı bitkilerin yarısıysa Fe × 1.25).
   const needs = plantNeeds(chosen, light);

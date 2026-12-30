@@ -24,7 +24,7 @@ export default {
   isikSeviye: 'Işık seviyesi',
   dusuk: 'Düşük', orta: 'Orta', yuksek: 'Yüksek',
   par: 'PAR (zeminde, µmol/m²/s) — isteğe bağlı',
-  parNot: 'PAR girilirse seviye yerine o kullanılır.',
+  parNot: 'PAR girilirse seviye yerine o kullanılır. Işık şiddeti ve süresi azaldıkça besin hedefi de düşer; süre boşsa 8 saat sayılır.',
   saat: 'Günlük ışık süresi (saat)',
 
   bolumCo2: 'CO2 (karbondioksit)',

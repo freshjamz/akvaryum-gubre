@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, satistakiler, yeterSureler } from '../js/calc.js';
+import { netVolume, lightLevel, suggestMethod, plantLoad, plantNeeds, targetsFor, defaultLead, status, computePlan, migrateSelections, satistakiler, yeterSureler, lightFactor } from '../js/calc.js';
 
 test('migrateSelections: kaldırılan DIY tuz seçimden düşer, kullanıcının kendi kaydı kalır', () => {
   const tanklar = [{ gubreler: [{ id: 'diy-kno3' }, { id: 'diy-csmb' }, { id: 'x' }] }];
@@ -254,4 +254,23 @@ test('yeterSureler: her boy bir kez, küçükten büyüğe; boy bilinmiyorsa 100
   assert.deepEqual(yeterSureler(b, 25, 'ml'), [{ miktar: 250, hafta: 10 }, { miktar: 500, hafta: 20 }]);
   assert.deepEqual(yeterSureler([], 25, 'g'), [{ miktar: 100, hafta: 4 }]);
   assert.deepEqual(yeterSureler(b, 0, 'ml'), []);
+});
+
+test('lightFactor: orta ışık 8 saat = 1; şiddet ve süreyle değişir; boş süre 8 saat; PPS yalnızca süreye bakar', () => {
+  assert.equal(lightFactor({ seviye: 'orta', saat: 8 }), 1);
+  assert.equal(lightFactor({ seviye: 'orta' }), 1);
+  assert.equal(lightFactor({ seviye: 'orta', saat: 4 }), 0.5);
+  assert.equal(lightFactor({ par: 90, seviye: 'dusuk', saat: 8 }), 2);
+  assert.ok(lightFactor({ seviye: 'dusuk', saat: 8 }) < 0.5);
+  assert.equal(lightFactor({ seviye: 'yuksek', saat: 4 }, { hedefIsik: {} }), 0.5);
+});
+
+test('computePlan: ışık şiddeti veya süresi düşünce bütün hedefler düşer, aralığın dışına çıkmaz', () => {
+  const r = { aralik: [10, 20], dogrulandi: true };
+  const methods = { LEAN: { takvim: { hepsi: [0], suDegisimi: 6 }, hedef: { NO3: r, K: r } } };
+  const hedef = (isik) => computePlan({ tank: { net: 100, yontem: 'LEAN', yogunluk: 'orta', isik }, methods, ferts: [], plants: [] }).targets;
+  const taban = hedef({ seviye: 'orta', saat: 8 });
+  for (const isik of [{ seviye: 'orta', saat: 5 }, { seviye: 'dusuk', saat: 8 }, { par: 35, saat: 8 }])
+    for (const n of ['NO3', 'K']) assert.ok(hedef(isik)[n].deger < taban[n].deger && hedef(isik)[n].deger >= 10);
+  assert.equal(hedef({ seviye: 'yuksek', saat: 24 }).NO3.deger, 20);
 });

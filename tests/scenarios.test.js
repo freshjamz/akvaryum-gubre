@@ -39,7 +39,7 @@ test('Senaryo 1: 60 L low-tech, Seachem Flourish, karidesli', () => {
 });
 
 test('Senaryo 2: 120 L likit karbon, Lean, KNO3 + KH2PO4 + CSM+B', () => {
-  const p = run(tankOf({ brut: 120, net: 100, suDegisimi: 40, isik: { seviye: 'orta', saat: 7 }, co2: { tip: 'likit' }, bitkiler: ['rotala-rot', 'hygrophila-poly', 'echinodorus'], yogunluk: 'orta', musluk: { NO3: 5, PO4: 0, K: 2 } }), ['diy-kno3', 'diy-kh2po4', 'diy-csmb']);
+  const p = run(tankOf({ brut: 120, net: 100, suDegisimi: 40, isik: { seviye: 'orta', saat: 8 }, co2: { tip: 'likit' }, bitkiler: ['rotala-rot', 'hygrophila-poly', 'echinodorus'], yogunluk: 'orta', musluk: { NO3: 5, PO4: 0, K: 2 } }), ['diy-kno3', 'diy-kh2po4', 'diy-csmb']);
   assert.equal(p.methodId, 'LEAN');
   rel(p.load, 2 / 3);
   rel(p.targets.NO3.deger, 8.3333);
@@ -58,7 +58,7 @@ test('Senaryo 2: 120 L likit karbon, Lean, KNO3 + KH2PO4 + CSM+B', () => {
 });
 
 test('Senaryo 3: 288 L basınçlı CO2, EI, 5 DIY tuz, karidesli', () => {
-  const p = run(tankOf({ brut: 288, suDegisimi: 50, isik: { seviye: 'yuksek', saat: 8 }, co2: { tip: 'basincli', renk: 'yesil' }, yogunluk: 'sik', canlilar: { karides: true } }), ['diy-kno3', 'diy-kh2po4', 'diy-k2so4', 'diy-mgso4', 'diy-csmb']);
+  const p = run(tankOf({ brut: 288, suDegisimi: 50, isik: { seviye: 'orta', saat: 8 }, co2: { tip: 'basincli', renk: 'yesil' }, yogunluk: 'sik', canlilar: { karides: true } }), ['diy-kno3', 'diy-kh2po4', 'diy-k2so4', 'diy-mgso4', 'diy-csmb']);
   assert.equal(p.methodId, 'EI');
   rel(p.V, 230.4);
   assert.equal(p.load, 0.75);
